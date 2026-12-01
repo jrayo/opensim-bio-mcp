@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensim-bio-mcp"
+version = "0.1.0.dev0"
+description = "Model Context Protocol server and reproducible experiment layer for OpenSim musculoskeletal simulation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }  # docs/DECISIONS.md D-023
+authors = [{ name = "opensim-bio-mcp contributors" }]
+# NOTE: OpenSim itself is NOT listed here. It is installed from the official
+# opensim-org conda channel (see environment.yml). Listing the PyPI `opensim`
+# wheel here would silently pull a second, differently-provenanced build.
+dependencies = [
+    "mcp>=2.3,<3",
+    "pydantic>=2.12,<3",
+    "numpy>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+opensim-bio-mcp = "opensim_bio_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+opensim_bio_mcp = ["models/registry.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = [
+    "opensim: requires a working OpenSim Python installation (skipped otherwise)",
+    "slow: takes more than a few seconds",
+]
+addopts = "-ra"

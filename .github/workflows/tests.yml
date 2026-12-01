@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    # Unit and MCP tests against the fenced OpenSim test double. Tests marked
+    # `opensim` need the real bindings (conda) and are skipped here.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install "mcp>=2.3,<3" "pydantic>=2.12,<3" "numpy>=2.0" "matplotlib>=3.8" "pytest>=8"
+      - run: pip install -e . --no-deps
+      - run: pytest -v

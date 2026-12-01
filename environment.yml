@@ -1,0 +1,26 @@
+# Reproducible environment for opensim-bio-mcp on macOS (Apple Silicon) and Linux x86_64.
+#
+#   conda env create -f environment.yml      (or: mamba / micromamba)
+#   conda activate opensim-bio-mcp
+#   pip install -e ".[dev]" --no-deps
+#
+# OpenSim comes from the official opensim-org channel. 4.6 builds exist for
+# osx-arm64, linux-64 and win-64 on Python 3.11-3.13 (verified 2026-11-26 on
+# anaconda.org/opensim-org/opensim/files). There is NO linux-aarch64 build.
+name: opensim-bio-mcp
+channels:
+  - opensim-org
+  - conda-forge
+  # Keep Anaconda's `defaults` out even when a user's ~/.condarc lists it
+  # (mixing defaults and conda-forge binaries is not reproducible; D-014).
+  - nodefaults
+dependencies:
+  - python=3.12
+  - opensim-org::opensim=4.6
+  - numpy>=2.0
+  - matplotlib>=3.8
+  - pydantic>=2.12
+  - pytest>=8
+  - pip
+  - pip:
+      - "mcp>=2.3,<3"

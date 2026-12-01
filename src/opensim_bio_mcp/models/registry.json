@@ -1,0 +1,81 @@
+{
+  "schema_version": "opensim-mcp/model-registry/v1",
+  "notes": "Pins are to opensim-org/opensim-models commit d9b05d470b1a481c222372c85b75772faf8f7792 (2025-11-05). git_blob_sha1 and size_bytes were read from the GitHub contents API on 2026-11-26 and are verified locally after download. sha256 is computed and recorded per workspace at fetch time. Models are downloaded into the user's workspace and are never redistributed by this project.",
+  "models": [
+    {
+      "id": "rajagopal2016",
+      "name": "Rajagopal et al. (2016) full-body model",
+      "file": "Rajagopal2016.osim",
+      "source": {
+        "repository": "https://github.com/opensim-org/opensim-models",
+        "commit": "d9b05d470b1a481c222372c85b75772faf8f7792",
+        "path": "Models/Rajagopal/Rajagopal2016.osim",
+        "url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/Rajagopal2016.osim",
+        "git_blob_sha1": "f0bbab84ebbd652fece7c36928e916618f0b9fff",
+        "size_bytes": 874820
+      },
+      "license": {
+        "summary": "Listed as 'MIT Use Agreement' on the SimTK project page; full text not yet retrieved.",
+        "url": "https://simtk.org/projects/full_body",
+        "verified_for_redistribution": false
+      },
+      "citation": "Rajagopal A, Dembia CL, DeMers MS, Delp DD, Hicks JL, Delp SL. Full-body musculoskeletal model for muscle-driven simulation of human gait. IEEE Trans Biomed Eng. 2016;63(10):2068-2079. doi:10.1109/TBME.2016.2586891",
+      "description": "37 DOF, 80 lower-limb musculotendon units (Millard2012EquilibriumMuscle), torque-driven upper body. Lower-limb geometry derived from Arnold et al. (2010). Upstream README: converted to OpenSim 4.5 XML; fiber_damping set to 0.1.",
+      "known_limitations": [
+        "Generic (unscaled) adult model; geometry averaged from cadaver and MRI data, not subject-specific.",
+        "Knee is a 1-DOF mechanism: tibiofemoral translations and patellar kinematics are functions of knee flexion angle; no ligaments or contact.",
+        "Upstream reports a knee flexion range of 0-120 degrees; Lai et al. (2017) note knee-muscle path issues at deep flexion (addressed in RajagopalLaiUhlrich2023).",
+        "Mesh geometry is not fetched; it is only needed for visualization."
+      ]
+    },
+    {
+      "id": "rajagopal_lai_uhlrich2023",
+      "name": "RajagopalLaiUhlrich2023 full-body model (high-flexion variant of Rajagopal 2016)",
+      "file": "RajagopalLaiUhlrich2023.osim",
+      "source": {
+        "repository": "https://github.com/opensim-org/opensim-models",
+        "commit": "d9b05d470b1a481c222372c85b75772faf8f7792",
+        "path": "Models/Rajagopal/RajagopalLaiUhlrich2023.osim",
+        "url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/RajagopalLaiUhlrich2023.osim",
+        "git_blob_sha1": "d296dff62a1340a895dfe3a9ae8be03895b2e9f1",
+        "size_bytes": 922865
+      },
+      "license": {
+        "summary": "Derived from Rajagopal2016 (listed as 'MIT Use Agreement' on SimTK) with modifications from the SimTK projects model-high-flex and fbmodpassivecal; full license text not yet retrieved.",
+        "url": "https://simtk.org/projects/model-high-flex",
+        "verified_for_redistribution": false
+      },
+      "citation": "Rajagopal et al. 2016 (doi:10.1109/TBME.2016.2586891); Lai AKM, Arnold AS, Wakeling JM. Why are antagonist muscles co-activated in my simulation? Ann Biomed Eng. 2017;45:2762-2774 (doi:10.1007/s10439-017-1920-7); Uhlrich SD et al. Sci Rep. 2022;12:9842 (doi:10.1038/s41598-022-13386-9).",
+      "description": "Rajagopal2016 with the Lai et al. (2017) modifications for high knee and hip flexion (increased knee flexion range, updated knee muscle paths, modified force-generating properties of eleven muscles) and the Uhlrich et al. (2022) calibrated passive muscle force curves and updated hip abductor paths (upstream README at the pinned commit).",
+      "known_limitations": [
+        "Generic (unscaled) adult model; not subject-specific.",
+        "Knee is a 1-DOF mechanism (tibiofemoral translations and patella as functions of flexion); no ligaments or contact.",
+        "Gastrocnemius paths use two wrap cylinders; see finding F-001 (docs/DECISIONS.md D-016) before using getLength-derived quantities.",
+        "Mesh geometry is not fetched; it is only needed for visualization."
+      ]
+    },
+    {
+      "id": "arm26",
+      "name": "Arm26 (2 DOF, 6 muscles) example model",
+      "file": "arm26.osim",
+      "source": {
+        "repository": "https://github.com/opensim-org/opensim-models",
+        "commit": "d9b05d470b1a481c222372c85b75772faf8f7792",
+        "path": "Models/Arm26/arm26.osim",
+        "url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Arm26/arm26.osim",
+        "git_blob_sha1": "2ff458149668bb2f0de24572f80658f8dd9db1d9",
+        "size_bytes": 90192
+      },
+      "license": {
+        "summary": "Distributed with the OpenSim application examples; per-model license not yet verified.",
+        "url": "https://github.com/opensim-org/opensim-models",
+        "verified_for_redistribution": false
+      },
+      "citation": "OpenSim example model (opensim-org/opensim-models).",
+      "description": "Small upper-limb model used here as a fast integration-test fixture, not for scientific conclusions.",
+      "known_limitations": [
+        "Didactic example model."
+      ]
+    }
+  ]
+}

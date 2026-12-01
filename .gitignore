@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+# Local workspace: downloaded third-party models and run artifacts.
+# Never commit third-party models (licensing not yet verified for redistribution).
+workspace/
+.DS_Store

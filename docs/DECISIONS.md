@@ -1,0 +1,130 @@
+# Decision log
+
+Format: ID · date · decision · why · alternatives · revisit when.
+
+**D-001 · 2026-11-26 · OpenSim 4.6 from the official `opensim-org` conda channel.**
+Latest release, with native `osx-arm64` builds for py311–313. Alternatives:
+4.5.2 (older); building from source (slow, unnecessary); PyPI wheel (D-003).
+Revisit when 4.6 shows a blocking bug on arm64.
+
+**D-002 · Python 3.12.** MCP SDK v2 needs ≥ 3.11; OpenSim 4.6 ships 3.11–3.13;
+3.12 is the middle, well-supported choice.
+
+**D-003 · Do not depend on the PyPI `opensim` wheel (yet).** PyPI flags its
+files with "inconsistent provenance". It would also make pip pull a second,
+differently built OpenSim next to the conda one. Revisit after confirming the
+wheel's provenance with the OpenSim team. It would simplify installation to
+`pip`/`uv` only.
+
+**D-004 · MCP Python SDK v2 (`mcp>=2.3,<3`), `MCPServer`, stdio.** v2 is the
+current stable line; v1 is maintenance-only. Verified locally (2.3.0): tools
+with `structured_output=True` return `structured_content`; `ToolError` becomes
+`is_error=True`; Python and raw-fd stdout writes do not corrupt stdio.
+
+**D-005 · Every OpenSim operation runs in a worker subprocess.** Crash and hang
+isolation, timeouts, a CPU rlimit, and a per-call log. The CPU limit is set
+inside the child, because `preexec_fn` is unsafe in the threaded MCP server.
+Cost: a model reload per call. Revisit with measured latency and a
+persistent-worker design.
+
+**D-006 · First model: Rajagopal 2016 (pinned commit), not gait2392.** It is
+documented in a peer-reviewed paper, distributed with OpenSim 4.5+, and its
+patellar coupling exercises constraint handling (a deliberate stress test of
+the moment-arm path). gait2392 (Delp 1990) is the classic comparison and a
+candidate for experiment 2.
+
+**D-007 · Experiment 1 keeps the proposed question and adds two conditions.**
+Hip flexed 45° and ankle +15° turn "hip/ankle influence" into a measured
+comparison. They also produce a falsifiable internal check: monoarticular knee
+muscles (vasti, BFSH) must be invariant across them. Range 0–110° stays inside
+the model's 0–120° and avoids the deep-flexion path issues Lai et al. (2017)
+report.
+
+**D-008 · Moment arms verified by finite difference on every run.** Upstream
+headers don't document the sign or the definition. Rather than assume r = −dL/dq,
+we measure agreement (tolerance 0.1 mm, justified in the spec) and list every
+disagreement.
+
+**D-009 · Pydantic v2 for the experiment schema.** It is already a dependency of
+the MCP SDK; it gives strict validation (`extra="forbid"`), JSON Schema export
+for agents, and readable error paths.
+
+**D-010 · Test double for plumbing tests, clearly fenced.** `tests/fakes/opensim`
+is analytic, identifies itself as `0.0-TEST-DOUBLE` in manifests, and
+`record_baseline.py` refuses its runs. It exists because the agent could not run
+OpenSim. Its tests prove our code, not OpenSim's numbers.
+
+**D-011 · No regression baselines shipped.** Baselines must come from a real,
+human-reviewed run (`scripts/record_baseline.py`). No numbers are typed by hand.
+
+**D-012 · License: not chosen yet (open).** Recommendation: **Apache-2.0**. It
+matches OpenSim core, includes a patent grant, and is common in scientific
+infrastructure. Third-party model licenses are independent of it, because the
+project does not redistribute models. Needs your decision. **Resolved: Apache-2.0 (D-023).**
+
+**D-013 · No git init by the agent.** In the shared folder, file deletion is
+disabled for the agent, and git needs to delete lock files. Run `git init`
+yourself (README).
+
+**D-013 superseded (2026-11-26).** On the native Mac (Claude Code), git works
+normally; the repository was initialised by the engineering agent with the
+user's request. `workspace/` stays git-ignored.
+
+**D-014 · 2026-11-26 · `nodefaults` in `environment.yml`.** The user's
+Anaconda `~/.condarc` lists `defaults`; without `nodefaults` the solver took
+`matplotlib-base` from `repo.anaconda.com` and everything else from
+conda-forge (verified by `conda env create --dry-run`). Mixed-channel binaries
+are not reproducible. With `nodefaults` the solve is conda-forge +
+opensim-org only (115 packages, `opensim 4.6 py312np24`).
+
+**D-015 · 2026-11-26 · Assembly accuracy 1e-13 (OpenSim default 1e-9).**
+`Model.assemble()` treats every free coordinate's requested value as a weighted
+goal and stops at `assembly_accuracy`. On Rajagopal2016 (OpenSim 4.6,
+osx-arm64), whenever the knee coupler had to be re-solved, unrelated
+independent coordinates (elbows, pronation, the contralateral knee and the
+swept knee itself) moved by up to 9.53e-6 rad. Effects in the first real run:
+`posture_held` failed (tol 1e-6), the monoarticular invariance checks failed
+(4.4e-7 m vs tol 1e-7 = 9.5e-6 rad x ~4.6 cm moment arm), and the FD check at
+0 deg was contaminated. Measured drift vs accuracy (112 postures): 1e-9 →
+9.5e-6, 1e-11 → 9.5e-7, 1e-12 → 3.0e-7, 1e-13 → 9.0e-8, 1e-14 → 2.6e-8 rad;
+assembly time 17 → 33 ms at 1e-13. Ruled out: unclamping coordinates,
+locking free coordinates during assembly, assembling twice (no change).
+Chosen: 1e-13 (11x margin under the 1e-6 posture tolerance). The setting is
+applied in memory in `load_model` (model files untouched), recorded in each
+run manifest under `numerics.assembly_accuracy`, and reused by
+`scripts/verify_direct_opensim.py`. No tolerance was changed.
+
+**D-016 · 2026-11-26 · Finding F-001: moment-arm solver ≠ −dL/dq while a wrap
+object is engaged. Reported, not tuned away.** After D-015, the only failing
+check in the first real run is `moment_arm_fd_agreement` (86/2016 rows above
+0.1 mm): gasmed_r 0–24 deg and gaslat_r 0–12 deg (up to 18 mm), bfsh_r
+96–110 deg (up to 0.3 mm), grac_r at 0 deg; arm26 BRA 5–25 deg (up to
+0.12 mm). Evidence that the FD is right about L(q): it is stable to 1e-6 m over
+h = 1e-2..1e-5 rad, and our pipeline matches the raw OpenSim API to 1e-14 m.
+Every disagreement occurs while the path wraps (gasmed_r: 6 current path
+points = both cylinders engaged; agreement returns when only one is). Not every
+wrap configuration disagrees. Cause inside OpenSim not established
+(hypothesis: wrapped path not stationary w.r.t. tangent-point positions, so
+the virtual-work identity does not hold). Consequence: in these ranges the two
+OpenSim quantities differ; which one a study should use is a scientific
+decision (reviewer + researcher). The two integration assertions that expected
+agreement everywhere are now `xfail(strict=True)` with reason F-001, so a
+change in OpenSim's behaviour is flagged; all other assertions are unchanged.
+Revisit after review, or with a literature/forum source on OpenSim wrapping
+and MomentArmSolver.
+
+*D-017 to D-022 record research work (exploratory and Moco squat simulations, an investigation of
+F-001) that is kept outside this repository until it has been reviewed.*
+
+**D-023 · 2026-11-30 · Name `opensim-bio-mcp`, Apache-2.0, public repository.**
+* **Name:** distribution, CLI and MCP server `opensim-bio-mcp`; import package `opensim_bio_mcp`;
+  environment variables `OPENSIM_BIO_MCP_*`. Several projects named `opensim-mcp` target
+  OpenSimulator, the virtual-world server; "bio" separates this one. The project is unofficial and
+  not affiliated with or endorsed by Stanford University or the OpenSim project.
+* **Frozen format identifiers:** `opensim-mcp/experiment/v1`, `opensim-mcp/run-manifest/v1` and
+  `opensim-mcp/model-registry/v1` predate the rename and keep their prefix, because existing specs
+  and run manifests carry them. A new format gets a new version, not a new prefix.
+* **License:** Apache-2.0 (resolves D-012). Third-party models are fetched from pinned upstream
+  URLs into the user's workspace and never redistributed; their licenses are independent.
+* **History:** this repository starts from a curated first commit. The development history is kept
+  privately because it mixes the package with unreviewed research material.

@@ -1,0 +1,38 @@
+# Roadmap
+
+Nothing here is promised; items move as reviews finish.
+
+## Now
+
+* Review of the first real run (knee-flexion muscle geometry) and of finding F-001 (D-016): which
+  moment arm a study should report while two wrap objects are engaged.
+* Literature comparison of knee moment arms against the published model papers.
+* First reviewed regression baseline (`scripts/record_baseline.py`).
+* CI for the real-OpenSim tests (conda job).
+
+## Next: second model and model comparison
+
+* Experiment kind `model_comparison`: the same sweep on several models, aligned by an explicit,
+  reviewed anatomical muscle mapping (never name heuristics).
+* Persistent worker with a model cache, if latency measurements justify it.
+
+## Then: kinematics pipeline (IK/ID)
+
+* Pinned example data with checked licenses.
+* Tools `run_inverse_kinematics` and `run_inverse_dynamics` (worker jobs with timeouts). Marker
+  errors and residuals are reported, never thresholded silently.
+* Experiment spec v2 with hashed datasets as inputs.
+
+## Later
+
+* Moco jobs (inverse and predictive), as asynchronous jobs, after validation against published
+  benchmarks.
+* Visualization: per-frame body transforms for external renderers.
+* PyPI release and MCP registry listing.
+
+## Open questions
+
+* License of each third-party model, and what derived outputs may be redistributed.
+* Whether `run_experiment` should require explicit approval above a smaller budget than the current
+  50 000-assembly cap.
+* Whether to use the PyPI `opensim` wheel once its provenance is confirmed (pure `uv` install).
