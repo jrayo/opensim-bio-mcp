@@ -1,0 +1,48 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-review-refine-trilong-shoulder-b-x4",
+  "title": "Phase-2 review: A4 grid refinement x4, TRIlong about r_shoulder_elev",
+  "model": {
+    "ref": "arm26"
+  },
+  "muscles": [
+    "TRIlong"
+  ],
+  "coordinates": [
+    "r_shoulder_elev"
+  ],
+  "reference_postures": [
+    {
+      "id": "flexed",
+      "values": [
+        {
+          "coordinate": "r_shoulder_elev",
+          "value": 30,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "r_elbow_flex",
+          "value": 90,
+          "unit": "deg"
+        }
+      ]
+    }
+  ],
+  "samples_per_coordinate": 13,
+  "ranges": {
+    "r_shoulder_elev": {
+      "start": 1.8456856805000004,
+      "stop": 2.1991148539999994,
+      "unit": "rad"
+    }
+  },
+  "checks": [
+    "inventory",
+    "moment_arm_consistency",
+    "path_continuity",
+    "wrap_arc_chord"
+  ],
+  "notes": [
+    "Original flagged step [1.963495405, 2.0813051294999996] rad (41-sample audit); refined grid step = original/4."
+  ]
+}

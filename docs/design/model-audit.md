@@ -1,6 +1,11 @@
 # Design: muscle-path audit (`audit_model_paths`)
 
-Status: **approved 2026-11-30 (D-025); phase 1 done (D-026): library and CLI, golden cases pass.** Next: phase 2 review (section 8).
+Status: **approved 2026-11-30 (D-025); phase 1 done (D-026); phase 2 review done (D-027,
+`docs/design/model-audit-review.md`), researcher sign-off pending.** Check versions after the review: A1/A2 v2
+(second FD step 2h, step-ratio class `discontinuity_in_stencil`), A3 v2 (only muscles spanning the swept
+coordinate), A4 v2 (solver view corroborated by FD view or step ratio), inventory rule v2 (moving and
+conditional point coordinates), known patterns v2 (validated configuration). The review document supersedes
+the method details below where they differ.
 The defaults chosen for the open questions are in section 11.
 
 ## 1. Purpose

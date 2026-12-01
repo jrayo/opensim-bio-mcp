@@ -67,7 +67,8 @@ def test_golden_flags_exactly_the_experiment_failures_on_the_same_build(golden_r
     assert aud.keys() == exp.keys()
     tol = 1e-4  # the experiment spec's moment_arm_abs_tol_m
     expected = {k for k, r in exp.items() if float(r["abs_diff_m"]) > tol}
-    flagged = {k for k, r in aud.items() if r["classification"] in ("inconsistent", "inconclusive")}
+    flagged = {k for k, r in aud.items()
+               if r["classification"] in ("inconsistent", "inconclusive", "discontinuity_in_stencil")}
     assert flagged == expected
     # same OpenSim build, same postures: values agree far below the tolerance
     assert max(abs(float(aud[k]["moment_arm_solver_m"]) - float(exp[k]["moment_arm_m"])) for k in aud) < 1e-9

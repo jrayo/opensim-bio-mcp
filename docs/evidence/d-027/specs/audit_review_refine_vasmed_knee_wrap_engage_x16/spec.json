@@ -1,0 +1,37 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-review-refine-vasmed-knee-wrap-engage-x16",
+  "title": "Phase-2 review: A4 grid refinement x16, vasmed_r about knee_angle_r",
+  "model": {
+    "ref": "rajagopal_lai_uhlrich2023"
+  },
+  "muscles": [
+    "vasmed_r"
+  ],
+  "coordinates": [
+    "knee_angle_r"
+  ],
+  "reference_postures": [
+    {
+      "id": "default",
+      "values": []
+    }
+  ],
+  "samples_per_coordinate": 49,
+  "ranges": {
+    "knee_angle_r": {
+      "start": 1.5271630954950375,
+      "stop": 1.710422666954442,
+      "unit": "rad"
+    }
+  },
+  "checks": [
+    "inventory",
+    "moment_arm_consistency",
+    "path_continuity",
+    "wrap_arc_chord"
+  ],
+  "notes": [
+    "Original flagged step [1.588249619314839, 1.6493361431346405] rad (41-sample audit); refined grid step = original/16."
+  ]
+}

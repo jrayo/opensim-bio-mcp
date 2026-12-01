@@ -37,7 +37,7 @@ CheckId = Literal[
 ]
 ALL_CHECKS: tuple[str, ...] = CheckId.__args__  # type: ignore[attr-defined]
 
-# One base evaluation plus a two-step finite difference (h and h/10), two evaluations each.
+# One base evaluation plus a two-step finite difference (h and k*h), two evaluations each.
 ASSEMBLIES_PER_SAMPLE = 5
 
 
@@ -69,6 +69,18 @@ class CoordinateRange(_Strict):
 class FdStep(_Strict):
     value: float = Field(1e-3, gt=0)
     unit: Literal["rad", "deg"] = "rad"
+    second_step_factor: float = Field(
+        2.0, gt=0,
+        description=("second FD step = factor * value; |r_fd(h) - r_fd(k h)| estimates the FD uncertainty. "
+                     "Default 2 (D-027): with k = 0.1 the estimate measured assembly noise amplified at the small "
+                     "step, not truncation."))
+
+    @field_validator("second_step_factor")
+    @classmethod
+    def _not_one(cls, v: float) -> float:
+        if abs(v - 1.0) < 1e-9:
+            raise ValueError("must differ from 1")
+        return v
 
 
 class Tolerances(_Strict):

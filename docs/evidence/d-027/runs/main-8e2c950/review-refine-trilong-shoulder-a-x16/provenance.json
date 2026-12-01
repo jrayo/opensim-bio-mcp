@@ -1,0 +1,62 @@
+{
+  "manifest_version": "opensim-mcp/run-manifest/v1",
+  "kind": "audit",
+  "audit_id": "audit-review-refine-trilong-shoulder-a-x16",
+  "run_id": "20261201T050650Z-b74a351c",
+  "status": "succeeded",
+  "spec": {
+    "sha256": "b74a351cfd4d2d71ad836072775788835b81ec5887c7859043dc6e9e62f6e97c",
+    "schema_version": "opensim-mcp/audit/v1"
+  },
+  "software": {
+    "opensim_bio_mcp": "0.1.0.dev0",
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "mcp": "2.3.0",
+    "opensim": "version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026"
+  },
+  "source_checkout": {
+    "commit": "a9f1758683859dd0f29658bfca29d7048475b988",
+    "dirty": true
+  },
+  "numerics": {
+    "assembly_accuracy": 1e-13
+  },
+  "cost": {
+    "assemblies_budgeted": 245,
+    "posture_evaluations": 245,
+    "moment_arm_calls": 49,
+    "sweep_wall_time_s": 0.021187541999097448,
+    "wall_time_per_evaluation_s": 8.647976326162224e-05,
+    "note": "wall time includes moment-arm and wrap-state calls; machine-specific"
+  },
+  "n_findings": 3,
+  "warnings": [
+    "posture flexed sets swept coordinate(s) ['r_shoulder_elev']; each sweep overrides its own coordinate"
+  ],
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python_implementation": "CPython"
+  },
+  "model": {
+    "registry_id": "arm26",
+    "sha256": "e2224d0044eb393b05d64926c3fa1682c451a9adc7f510e5517ef9958d3d41b9",
+    "git_blob_sha1": "2ff458149668bb2f0de24572f80658f8dd9db1d9",
+    "pinned_to_upstream": true,
+    "upstream_url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Arm26/arm26.osim"
+  },
+  "artifacts_sha256_from_manifest": {
+    "continuity.csv": "7d085f672f35e17788bb465b6b4bc7d19080464185ab4ba08af0b000a81fef4e",
+    "findings.jsonl": "ab876bb5bf0e335b57435b3362dca505176cec8346559db1b48b529c2c5be137",
+    "inventory.json": "d4de60a991ce32f1b8196ae53ce296af082da8de89e600ab72c08aa415bfe30a",
+    "samples.csv": "79e334a65172515d08b2bfd3f33faeb64e38912c74daf3caea724c83c51358f3",
+    "summary.json": "b483c85fad3f1da93cb99dea34e7a94d9283a62891c72bb166e17eb4ca4a5d4a",
+    "verification.json": "b247bc28d2cfbb11779d1e595946d89fdff10addfad41008450d641eca5e4fb3",
+    "wrap_state.csv": "462c422e915b021625c6e76dc55d4757e04a35ec033d2ee1c1f8fe9bf0d09e53"
+  },
+  "note": "Extract of the run's manifest.json. Removed: platform.python_executable, spec.source (local paths) and model provenance details other than the pinned URL and hashes. CSV files are gzip-compressed here; the hashes are of the uncompressed files."
+}

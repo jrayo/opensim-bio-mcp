@@ -1,0 +1,24 @@
+{
+  "muscles_by_status": {
+    "flagged": 1
+  },
+  "findings_by_check_and_class": {
+    "moment_arm_consistency:inconsistent": 1,
+    "wrap_arc_chord:inconsistent": 2
+  },
+  "n_findings": 3,
+  "muscles": {
+    "gaslat_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 1,
+        "wrap_arc_chord:inconsistent": 2
+      },
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

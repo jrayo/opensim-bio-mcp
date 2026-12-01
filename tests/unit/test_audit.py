@@ -92,19 +92,29 @@ def test_joints_between_and_spanned_rule():
 
 def _row(**kw):
     base = {"audited": True, "spans": True, "moment_arm_solver_m": 0.02, "moment_arm_fd_h_m": 0.02,
-            "moment_arm_fd_h10_m": 0.02, "posture": "p", "coordinate": "c", "muscle": "m", "sample": 0,
+            "moment_arm_fd_h2_m": 0.02, "posture": "p", "coordinate": "c", "muscle": "m", "sample": 0,
             "value": 0.0, "length_m": 0.3, "engaged_wraps": 0}
     base.update(kw)
     return base
+
+
+def test_step_ratio_separates_jumps_from_genuine_disagreement():
+    # excess 10 mm at both steps -> genuine; excess 10 mm at h and 5 mm at 2h -> length jump inside the stencil
+    rows = [_row(moment_arm_solver_m=0.02, moment_arm_fd_h_m=0.03, moment_arm_fd_h2_m=0.03, fd_scheme="central"),
+            _row(moment_arm_solver_m=0.02, moment_arm_fd_h_m=0.03, moment_arm_fd_h2_m=0.025, fd_scheme="central"),
+            _row(moment_arm_solver_m=0.02, moment_arm_fd_h_m=0.03, moment_arm_fd_h2_m=0.025, fd_scheme="forward")]
+    ck.classify_rows(rows, 1e-4, 2.0)
+    assert [r["classification"] for r in rows] == ["inconsistent", "discontinuity_in_stencil", "inconsistent"]
+    assert rows[0]["step_ratio"] == 1.0 and abs(rows[1]["step_ratio"] - 2.0) < 1e-12
 
 
 def test_classification_rule():
     rows = [
         _row(),  # consistent
         _row(moment_arm_solver_m=0.03),  # 10 mm off, FD steady -> inconsistent
-        _row(moment_arm_solver_m=0.03, moment_arm_fd_h10_m=0.0201),  # FD moves 0.1 mm: still inconsistent
-        _row(moment_arm_solver_m=0.02015, moment_arm_fd_h10_m=0.0201),  # 0.15 mm off, FD moves 0.1 mm
-        _row(spans=False, moment_arm_solver_m=0.0005, moment_arm_fd_h_m=0.0, moment_arm_fd_h10_m=0.0),
+        _row(moment_arm_solver_m=0.03, moment_arm_fd_h2_m=0.0201),  # FD moves 0.1 mm: still inconsistent
+        _row(moment_arm_solver_m=0.02015, moment_arm_fd_h2_m=0.0201),  # 0.15 mm off, FD moves 0.1 mm
+        _row(spans=False, moment_arm_solver_m=0.0005, moment_arm_fd_h_m=0.0, moment_arm_fd_h2_m=0.0),
         _row(audited=False),
     ]
     ck.classify_rows(rows, 1e-4)
@@ -113,26 +123,44 @@ def test_classification_rule():
     assert rows[4]["check"] == "uncrossed_coordinate_moment_arm" and rows[4]["nonzero"] == "solver"
 
 
-def _finding_and_wraps(shortfall):
-    rows = [_row(sample=i, moment_arm_solver_m=0.03, engaged_wraps=2) for i in range(3)]
+CYL = {"w1": "WrapCylinder", "w2": "WrapCylinder", "e1": "WrapEllipsoid"}
+
+
+def _finding_and_wraps(shortfall, objects=("w1", "w2")):
+    rows = [_row(sample=i, moment_arm_solver_m=0.03, engaged_wraps=len(objects)) for i in range(3)]
     ck.classify_rows(rows, 1e-4)
-    wraps = [{"posture": "p", "coordinate": "c", "muscle": "m", "sample": 1, "value": 0.0,
-              "wrap_object": "w", "arc_m": 0.01, "chord_m": 0.01 + shortfall, "shortfall_m": shortfall}]
-    return ck.findings_from(rows, [], wraps, 1e-6, ["moment_arm_consistency", "wrap_arc_chord"]), wraps
+    wraps = [{"posture": "p", "coordinate": "c", "muscle": "m", "sample": i, "value": 0.0, "wrap_object": o,
+              "arc_m": 0.01, "chord_m": 0.01 + (shortfall if (i, o) == (1, objects[0]) else -1e-3),
+              "shortfall_m": shortfall if (i, o) == (1, objects[0]) else -1e-3}
+             for i in range(3) for o in objects]
+    spanned = {"m": ["c"]}
+    return ck.findings_from(rows, [], wraps, 1e-6, ["moment_arm_consistency", "wrap_arc_chord"], spanned), wraps
 
 
-@pytest.mark.parametrize("version, shortfall, expected", [
-    ("version 4.6-2026-04-01-ba89560bc, build date x", 1e-3, "two_engaged_wraps_getlength"),
-    ("version 4.6-2026-11-30-8e2c950, build date x", 1e-3, None),   # build after the fix
-    ("version 4.6-2026-04-01-ba89560bc, build date x", 0.0, None),  # no arc shorter than its chord
+@pytest.mark.parametrize("version, shortfall, objects, expected", [
+    ("version 4.6-2026-04-01-ba89560bc, build date x", 1e-3, ("w1", "w2"), "two_engaged_wraps_getlength"),
+    ("version 4.6-2026-11-30-8e2c950, build date x", 1e-3, ("w1", "w2"), None),   # build after the fix
+    ("version 4.6-2026-04-01-ba89560bc, build date x", 0.0, ("w1", "w2"), None),  # no arc shorter than its chord
+    # outside the validated configuration (phase-2 over-attribution case): three wraps incl. an ellipsoid
+    ("version 4.6-2026-04-01-ba89560bc, build date x", 1e-3, ("w1", "w2", "e1"), None),
 ])
-def test_pattern_requires_every_condition(version, shortfall, expected):
-    findings, wraps = _finding_and_wraps(shortfall)
+def test_pattern_requires_every_condition(version, shortfall, objects, expected):
+    findings, wraps = _finding_and_wraps(shortfall, objects)
     a1 = [f for f in findings if f["check"] == "moment_arm_consistency"]
     assert len(a1) == 1 and a1[0]["samples"] == [0, 2]
-    ck.match_patterns(findings, wraps, 1e-6, version, ck.load_known_patterns())
+    ck.match_patterns(findings, wraps, 1e-6, version, ck.load_known_patterns(), wrap_types=CYL)
     assert a1[0]["pattern"] == expected
+    assert a1[0]["attribution"] == ("conditions_met" if expected else None)
     assert a1[0]["classification"] == "inconsistent"  # a label never removes a finding
+    if len(objects) == 3:
+        assert "outside its validated configuration" in a1[0]["pattern_note"]
+
+
+def test_wrap_findings_only_for_muscles_spanning_the_swept_coordinate():
+    wraps = [{"posture": "p", "coordinate": "c", "muscle": m, "sample": 0, "value": 0.0, "wrap_object": "w1",
+              "arc_m": 0.01, "chord_m": 0.011, "shortfall_m": 0.001} for m in ("spans_c", "other")]
+    out = ck.findings_from([], [], wraps, 1e-6, ["wrap_arc_chord"], {"spans_c": ["c"], "other": ["d"]})
+    assert [f["muscle"] for f in out] == ["spans_c"]
 
 
 def test_continuity_labels_wrap_events():
@@ -156,6 +184,27 @@ def test_continuity_tolerates_smooth_curves_on_coarse_grids_but_not_kinks():
     kinked = sweep(lambda x: 0.4 + 0.01 * max(0.0, x - 1.3), lambda x: -0.01 * (x > 1.3))
     flagged = [s for s in ck.continuity_rows(kinked, 1e-5, set()) if s["classification"] != "consistent"]
     assert [(s["value"], s["value_next"]) for s in flagged] == [(1.25, 1.5)]
+
+
+def test_continuity_reports_the_jump_when_the_fd_stencil_straddles_it():
+    # L jumps by 0.5 mm just after the sample at q = 1.25; the FD stencil at that sample straddles the jump
+    # (r_fd = jump / 2h with h = 1e-3), while the solver moment arm is unaffected (zero here)
+    q = [k * 0.25 for k in range(11)]
+    rows = [_row(sample=k, value=x, length_m=0.4 + (5e-4 if x > 1.25 else 0.0), moment_arm_solver_m=0.0,
+                 moment_arm_fd_h_m=(-5e-4 / 2e-3 if k == 5 else 0.0),
+                 classification=("discontinuity_in_stencil" if k == 5 else "consistent")) for k, x in enumerate(q)]
+    out = ck.continuity_rows(rows, 1e-5, set())
+    flagged = [s for s in out if s["classification"] != "consistent"]
+    assert [(s["value"], s["value_next"]) for s in flagged] == [(1.25, 1.5)]
+    assert flagged[0]["residual_fd_m"] > 0.01 and abs(flagged[0]["residual_m"] - 5e-4) < 1e-12
+
+
+def test_continuity_ignores_moment_arm_defects_without_corroboration():
+    # solver arm 10 mm off a smooth length (an A1 defect, not a discontinuity): FD view quiet, no straddle
+    q = [k * 0.25 for k in range(11)]
+    rows = [_row(sample=k, value=x, length_m=0.4 - 0.02 * x, moment_arm_fd_h_m=0.02, moment_arm_solver_m=0.03,
+                 classification="inconsistent") for k, x in enumerate(q)]
+    assert {s["classification"] for s in ck.continuity_rows(rows, 1e-5, set())} == {"consistent"}
 
 
 # --- runner end to end (test double) ----------------------------------------

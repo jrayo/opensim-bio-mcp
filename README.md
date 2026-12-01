@@ -102,7 +102,7 @@ Exit codes for `run-experiment`: 0 succeeded, 3 completed with failed checks, 1 
 **Muscle-path audit (phase 1, CLI only; not yet an MCP tool).** Checks a model's own muscle-path
 quantities for self-consistency: solver moment arm vs −dL/dq, moment arms about coordinates a muscle
 does not cross, wrap arcs vs chords, and jumps in length. Design: `docs/design/model-audit.md`; first
-results: `docs/DECISIONS.md` D-026.
+results: `docs/DECISIONS.md` D-026; methodological review: `docs/design/model-audit-review.md` (D-027).
 
 ```bash
 opensim-bio-mcp audit experiments/audit_rajagopal2016_lower_limb_r/spec.json -w ./workspace
@@ -122,6 +122,7 @@ that the monoarticular muscles are invariant to hip and ankle posture.
 |---|---|---|
 | `rajagopal2016` | Rajagopal et al. 2016 full-body model | |
 | `rajagopal_lai_uhlrich2023` | Rajagopal 2016 with the Lai 2017 high-flexion and Uhlrich 2022 passive-curve changes | |
+| `gait2392` | Gait 2392 (Delp 1990 lower limb, Anderson & Pandy torso), Thelen 2003 muscles | via, moving and conditional path points; no wrap objects |
 | `arm26` | OpenSim 2-DOF arm example | test fixture only, not for scientific conclusions |
 
 Models are downloaded from pinned commits of

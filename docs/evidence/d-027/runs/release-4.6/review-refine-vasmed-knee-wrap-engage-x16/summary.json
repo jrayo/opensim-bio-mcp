@@ -1,0 +1,15 @@
+{
+  "muscles_by_status": {
+    "consistent": 1
+  },
+  "findings_by_check_and_class": {},
+  "n_findings": 0,
+  "muscles": {
+    "vasmed_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

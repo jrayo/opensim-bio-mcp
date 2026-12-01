@@ -1,0 +1,28 @@
+{
+  "muscles_by_status": {
+    "flagged": 1
+  },
+  "findings_by_check_and_class": {
+    "moment_arm_consistency:inconsistent": 5,
+    "moment_arm_consistency:discontinuity_in_stencil": 2,
+    "moment_arm_consistency:inconclusive": 1,
+    "path_continuity:unexplained_discontinuity": 4
+  },
+  "n_findings": 12,
+  "muscles": {
+    "TRIlong": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 5,
+        "moment_arm_consistency:discontinuity_in_stencil": 2,
+        "moment_arm_consistency:inconclusive": 1,
+        "path_continuity:unexplained_discontinuity": 4
+      },
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

@@ -1,0 +1,24 @@
+{
+  "muscles_by_status": {
+    "inconclusive": 1
+  },
+  "findings_by_check_and_class": {
+    "moment_arm_consistency:discontinuity_in_stencil": 1,
+    "path_continuity:possible_point_state_change": 1
+  },
+  "n_findings": 2,
+  "muscles": {
+    "med_gas_r": {
+      "status": "inconclusive",
+      "findings": {
+        "moment_arm_consistency:discontinuity_in_stencil": 1,
+        "path_continuity:possible_point_state_change": 1
+      },
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

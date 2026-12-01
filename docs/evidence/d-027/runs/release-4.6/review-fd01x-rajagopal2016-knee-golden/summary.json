@@ -1,0 +1,97 @@
+{
+  "muscles_by_status": {
+    "consistent": 8,
+    "flagged": 4
+  },
+  "findings_by_check_and_class": {
+    "moment_arm_consistency:inconsistent": 10,
+    "path_continuity:expected_event": 6,
+    "wrap_arc_chord:inconsistent": 12,
+    "moment_arm_consistency:inconclusive": 1
+  },
+  "n_findings": 29,
+  "muscles": {
+    "recfem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vasint_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vaslat_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vasmed_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "bflh_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "bfsh_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 3
+      },
+      "flags": [
+        "wrap_with_quadrant"
+      ]
+    },
+    "semimem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "semiten_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "gaslat_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 3,
+        "path_continuity:expected_event": 3,
+        "wrap_arc_chord:inconsistent": 6
+      },
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "gasmed_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 3,
+        "path_continuity:expected_event": 3,
+        "wrap_arc_chord:inconsistent": 6
+      },
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "sart_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "grac_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconclusive": 1,
+        "moment_arm_consistency:inconsistent": 1
+      },
+      "flags": []
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

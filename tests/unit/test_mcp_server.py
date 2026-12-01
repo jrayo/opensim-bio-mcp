@@ -48,7 +48,8 @@ def test_list_models(workspace):
     r = _call(create_server(workspace), "list_models")
     assert not r.is_error
     ids = {m["id"]: m["status"] for m in r.structured_content["models"]}
-    assert ids == {"rajagopal2016": "not_fetched", "rajagopal_lai_uhlrich2023": "not_fetched", "arm26": "not_fetched"}
+    assert ids == {"rajagopal2016": "not_fetched", "rajagopal_lai_uhlrich2023": "not_fetched",
+                   "gait2392": "not_fetched", "arm26": "not_fetched"}
 
 
 def test_environment_info_is_honest(workspace, monkeypatch):
@@ -115,4 +116,4 @@ def test_stdio_transport_end_to_end(workspace):
             return {t.name for t in tools}, r
     names, r = anyio.run(go)
     assert names == EXPECTED_TOOLS
-    assert not r.is_error and len(r.structured_content["models"]) == 3
+    assert not r.is_error and len(r.structured_content["models"]) == 4

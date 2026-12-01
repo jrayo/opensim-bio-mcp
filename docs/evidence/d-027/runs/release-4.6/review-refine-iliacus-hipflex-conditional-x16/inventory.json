@@ -1,0 +1,160 @@
+{
+  "check": "inventory",
+  "check_version": 1,
+  "spanned_rule": "coordinates of the joints in the smallest subtree of the joint tree connecting the bodies of the path points and wrap objects, plus the coordinates that moving and conditional path points depend on, plus independent coordinates of coupler constraints whose dependent coordinate is in that set",
+  "spanned_rule_version": 2,
+  "joint_tree": {
+    "pelvis": {
+      "parent": "ground",
+      "joint": "ground_pelvis",
+      "coordinates": [
+        "pelvis_tilt",
+        "pelvis_list",
+        "pelvis_rotation",
+        "pelvis_tx",
+        "pelvis_ty",
+        "pelvis_tz"
+      ]
+    },
+    "femur_r": {
+      "parent": "pelvis",
+      "joint": "hip_r",
+      "coordinates": [
+        "hip_flexion_r",
+        "hip_adduction_r",
+        "hip_rotation_r"
+      ]
+    },
+    "tibia_r": {
+      "parent": "femur_r",
+      "joint": "knee_r",
+      "coordinates": [
+        "knee_angle_r"
+      ]
+    },
+    "talus_r": {
+      "parent": "tibia_r",
+      "joint": "ankle_r",
+      "coordinates": [
+        "ankle_angle_r"
+      ]
+    },
+    "calcn_r": {
+      "parent": "talus_r",
+      "joint": "subtalar_r",
+      "coordinates": [
+        "subtalar_angle_r"
+      ]
+    },
+    "toes_r": {
+      "parent": "calcn_r",
+      "joint": "mtp_r",
+      "coordinates": [
+        "mtp_angle_r"
+      ]
+    },
+    "femur_l": {
+      "parent": "pelvis",
+      "joint": "hip_l",
+      "coordinates": [
+        "hip_flexion_l",
+        "hip_adduction_l",
+        "hip_rotation_l"
+      ]
+    },
+    "tibia_l": {
+      "parent": "femur_l",
+      "joint": "knee_l",
+      "coordinates": [
+        "knee_angle_l"
+      ]
+    },
+    "talus_l": {
+      "parent": "tibia_l",
+      "joint": "ankle_l",
+      "coordinates": [
+        "ankle_angle_l"
+      ]
+    },
+    "calcn_l": {
+      "parent": "talus_l",
+      "joint": "subtalar_l",
+      "coordinates": [
+        "subtalar_angle_l"
+      ]
+    },
+    "toes_l": {
+      "parent": "calcn_l",
+      "joint": "mtp_l",
+      "coordinates": [
+        "mtp_angle_l"
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "joint": "back",
+      "coordinates": [
+        "lumbar_extension",
+        "lumbar_bending",
+        "lumbar_rotation"
+      ]
+    }
+  },
+  "couplers": {},
+  "muscles": {
+    "iliacus_r": {
+      "muscle": "iliacus_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "iliacus_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis",
+          "depends_on": []
+        },
+        {
+          "name": "iliacus_r-P2",
+          "class": "PathPoint",
+          "body": "pelvis",
+          "depends_on": []
+        },
+        {
+          "name": "iliacus_r-P3",
+          "class": "ConditionalPathPoint",
+          "body": "pelvis",
+          "depends_on": [
+            "hip_flexion_r"
+          ]
+        },
+        {
+          "name": "iliacus_r-P4",
+          "class": "PathPoint",
+          "body": "femur_r",
+          "depends_on": []
+        },
+        {
+          "name": "iliacus_r-P5",
+          "class": "PathPoint",
+          "body": "femur_r",
+          "depends_on": []
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4,
+        "ConditionalPathPoint": 1
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "point_dependency_coordinates_off_chain": [],
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    }
+  }
+}

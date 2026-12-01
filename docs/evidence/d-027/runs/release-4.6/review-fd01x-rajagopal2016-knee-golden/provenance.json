@@ -1,0 +1,60 @@
+{
+  "manifest_version": "opensim-mcp/run-manifest/v1",
+  "kind": "audit",
+  "audit_id": "audit-review-fd01x-rajagopal2016-knee-golden",
+  "run_id": "20261201T050047Z-b00df2f9",
+  "status": "succeeded",
+  "spec": {
+    "sha256": "b00df2f90da7cc17a472cb8ad8c8f41a917b174055cd36064b2cd347a7321c71",
+    "schema_version": "opensim-mcp/audit/v1"
+  },
+  "software": {
+    "opensim_bio_mcp": "0.1.0.dev0",
+    "python": "3.12.16",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "mcp": "2.3.0",
+    "opensim": "version 4.6-2026-04-01-ba89560bc, build date 02:11:47 Apr  2 2026"
+  },
+  "source_checkout": {
+    "commit": "a9f1758683859dd0f29658bfca29d7048475b988",
+    "dirty": true
+  },
+  "numerics": {
+    "assembly_accuracy": 1e-13
+  },
+  "cost": {
+    "assemblies_budgeted": 840,
+    "posture_evaluations": 840,
+    "moment_arm_calls": 2016,
+    "sweep_wall_time_s": 21.87822108399996,
+    "wall_time_per_evaluation_s": 0.026045501290476145,
+    "note": "wall time includes moment-arm and wrap-state calls; machine-specific"
+  },
+  "n_findings": 29,
+  "warnings": [],
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python_implementation": "CPython"
+  },
+  "model": {
+    "registry_id": "rajagopal2016",
+    "sha256": "3f5c5f23e486073f2ad2aa4a4967ffe2fcdd582b1e355512bc54f70c36376bf4",
+    "git_blob_sha1": "f0bbab84ebbd652fece7c36928e916618f0b9fff",
+    "pinned_to_upstream": true,
+    "upstream_url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/Rajagopal2016.osim"
+  },
+  "artifacts_sha256_from_manifest": {
+    "continuity.csv": "3a01bbfd39150573bee6db20a3cf9d0ea6215693667aed85955fc572af6221bb",
+    "findings.jsonl": "65bb5c5d994d6e71a7b27c56a9e8fda4e4091a7ae07c1800cdc25bf4089d99a6",
+    "inventory.json": "e44a7c2f704e02e928b7f2af30b36bb178b084de53c68f1f6d26057aacbf6f89",
+    "samples.csv": "f9173b25f95ef260fd7474d7c6948b854c4cf80ac8fdb7f63df9b1d907e0d446",
+    "summary.json": "6d921e46155b0b6e98edda934c10aa0b8bb97c91fb6e01fd98a9d7dbf6e42351",
+    "verification.json": "398a2ff011c105c709e1df9116b0354048781bd50a060f4c8bf9298cdda407c4",
+    "wrap_state.csv": "55238ed57660588ec5b8cd708be0b46c42a2d4fb4b766258bf47e16a62c14c4f"
+  },
+  "note": "Extract of the run's manifest.json. Removed: platform.python_executable, spec.source (local paths) and model provenance details other than the pinned URL and hashes. CSV files are gzip-compressed here; the hashes are of the uncompressed files."
+}

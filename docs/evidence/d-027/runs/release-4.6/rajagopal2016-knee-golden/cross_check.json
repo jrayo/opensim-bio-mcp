@@ -1,0 +1,12 @@
+{
+  "run_dir": "audit-rajagopal2016-knee-golden/20261201T045208Z-8184573a",
+  "opensim_version": "version 4.6-2026-04-01-ba89560bc, build date 02:11:47 Apr  2 2026",
+  "assembly_accuracy": 1e-13,
+  "rows_checked": 288,
+  "rows_flagged_in_run": 86,
+  "max_abs_length_diff_m": 6.328271240363392e-15,
+  "max_abs_solver_moment_arm_diff_m": 3.361894096443052e-15,
+  "max_abs_fd_moment_arm_diff_m": 7.531752999057062e-12,
+  "tolerance_m": 1e-07,
+  "status": "pass"
+}

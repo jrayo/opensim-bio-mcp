@@ -1,0 +1,18 @@
+{
+  "muscles_by_status": {
+    "consistent": 1
+  },
+  "findings_by_check_and_class": {},
+  "n_findings": 0,
+  "muscles": {
+    "gaslat_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

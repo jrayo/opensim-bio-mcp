@@ -56,6 +56,31 @@
       ]
     },
     {
+      "id": "gait2392",
+      "name": "Gait 2392 (23 DOF, 92 musculotendon actuators), Thelen 2003 muscles",
+      "file": "gait2392_thelen2003muscle.osim",
+      "source": {
+        "repository": "https://github.com/opensim-org/opensim-models",
+        "commit": "d9b05d470b1a481c222372c85b75772faf8f7792",
+        "path": "Models/Gait2392_Simbody/gait2392_thelen2003muscle.osim",
+        "url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Gait2392_Simbody/gait2392_thelen2003muscle.osim",
+        "git_blob_sha1": "ffea70cc199fdba6ae4703deab6ac3430bf6fb8e",
+        "size_bytes": 576084
+      },
+      "license": {
+        "summary": "The model file's <credits> state: Creative Commons CC BY 3.0 (credit the original creators). Not yet reviewed by a human.",
+        "url": "http://creativecommons.org/licenses/by/3.0/",
+        "verified_for_redistribution": false
+      },
+      "citation": "Delp SL, Loan JP, Hoy MG, Zajac FE, Topp EL, Rosen JM. An interactive graphics-based model of the lower extremity to study orthopaedic surgical procedures. IEEE Trans Biomed Eng. 1990;37:757-767. Yamaguchi GT, Zajac FE. J Biomech. 1989;22:1-10. Anderson FC, Pandy MG. Comput Methods Biomech Biomed Engin. 1999;2:201-231; J Biomech Eng. 2001;123:381-390. (As listed in the model file's <publications>.)",
+      "description": "3D, 23 DOF lower-extremity and torso model with 92 musculotendon actuators (Thelen2003Muscle). Per the model file's credits: knee as a CustomJoint (tibia translations as functions of knee angle), no patella and no kinematic constraints; quadriceps insertions are MovingPathPoints in the tibia frame (Delp 1990).",
+      "known_limitations": [
+        "Generic (unscaled) adult model; not subject-specific.",
+        "Muscle paths use via points, 8 MovingPathPoints and 26 ConditionalPathPoints instead of wrap objects (counted in the pinned file); conditional points switch on and off with coordinate values, which makes path length non-smooth at the switching angles.",
+        "Mesh geometry is not fetched; it is only needed for visualization."
+      ]
+    },
+    {
       "id": "arm26",
       "name": "Arm26 (2 DOF, 6 muscles) example model",
       "file": "arm26.osim",

@@ -1,0 +1,249 @@
+{
+  "check": "inventory",
+  "check_version": 1,
+  "spanned_rule": "coordinates of the joints in the smallest subtree of the joint tree connecting the bodies of the path points and wrap objects, plus the coordinates that moving and conditional path points depend on, plus independent coordinates of coupler constraints whose dependent coordinate is in that set",
+  "spanned_rule_version": 2,
+  "joint_tree": {
+    "pelvis": {
+      "parent": "ground",
+      "joint": "ground_pelvis",
+      "coordinates": [
+        "pelvis_tilt",
+        "pelvis_list",
+        "pelvis_rotation",
+        "pelvis_tx",
+        "pelvis_ty",
+        "pelvis_tz"
+      ]
+    },
+    "femur_r": {
+      "parent": "pelvis",
+      "joint": "hip_r",
+      "coordinates": [
+        "hip_flexion_r",
+        "hip_adduction_r",
+        "hip_rotation_r"
+      ]
+    },
+    "tibia_r": {
+      "parent": "femur_r",
+      "joint": "walker_knee_r",
+      "coordinates": [
+        "knee_angle_r"
+      ]
+    },
+    "patella_r": {
+      "parent": "femur_r",
+      "joint": "patellofemoral_r",
+      "coordinates": [
+        "knee_angle_r_beta"
+      ]
+    },
+    "talus_r": {
+      "parent": "tibia_r",
+      "joint": "ankle_r",
+      "coordinates": [
+        "ankle_angle_r"
+      ]
+    },
+    "calcn_r": {
+      "parent": "talus_r",
+      "joint": "subtalar_r",
+      "coordinates": [
+        "subtalar_angle_r"
+      ]
+    },
+    "toes_r": {
+      "parent": "calcn_r",
+      "joint": "mtp_r",
+      "coordinates": [
+        "mtp_angle_r"
+      ]
+    },
+    "femur_l": {
+      "parent": "pelvis",
+      "joint": "hip_l",
+      "coordinates": [
+        "hip_flexion_l",
+        "hip_adduction_l",
+        "hip_rotation_l"
+      ]
+    },
+    "tibia_l": {
+      "parent": "femur_l",
+      "joint": "walker_knee_l",
+      "coordinates": [
+        "knee_angle_l"
+      ]
+    },
+    "patella_l": {
+      "parent": "femur_l",
+      "joint": "patellofemoral_l",
+      "coordinates": [
+        "knee_angle_l_beta"
+      ]
+    },
+    "talus_l": {
+      "parent": "tibia_l",
+      "joint": "ankle_l",
+      "coordinates": [
+        "ankle_angle_l"
+      ]
+    },
+    "calcn_l": {
+      "parent": "talus_l",
+      "joint": "subtalar_l",
+      "coordinates": [
+        "subtalar_angle_l"
+      ]
+    },
+    "toes_l": {
+      "parent": "calcn_l",
+      "joint": "mtp_l",
+      "coordinates": [
+        "mtp_angle_l"
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "joint": "back",
+      "coordinates": [
+        "lumbar_extension",
+        "lumbar_bending",
+        "lumbar_rotation"
+      ]
+    },
+    "humerus_r": {
+      "parent": "torso",
+      "joint": "acromial_r",
+      "coordinates": [
+        "arm_flex_r",
+        "arm_add_r",
+        "arm_rot_r"
+      ]
+    },
+    "ulna_r": {
+      "parent": "humerus_r",
+      "joint": "elbow_r",
+      "coordinates": [
+        "elbow_flex_r"
+      ]
+    },
+    "radius_r": {
+      "parent": "ulna_r",
+      "joint": "radioulnar_r",
+      "coordinates": [
+        "pro_sup_r"
+      ]
+    },
+    "hand_r": {
+      "parent": "radius_r",
+      "joint": "radius_hand_r",
+      "coordinates": [
+        "wrist_flex_r",
+        "wrist_dev_r"
+      ]
+    },
+    "humerus_l": {
+      "parent": "torso",
+      "joint": "acromial_l",
+      "coordinates": [
+        "arm_flex_l",
+        "arm_add_l",
+        "arm_rot_l"
+      ]
+    },
+    "ulna_l": {
+      "parent": "humerus_l",
+      "joint": "elbow_l",
+      "coordinates": [
+        "elbow_flex_l"
+      ]
+    },
+    "radius_l": {
+      "parent": "ulna_l",
+      "joint": "radioulnar_l",
+      "coordinates": [
+        "pro_sup_l"
+      ]
+    },
+    "hand_l": {
+      "parent": "radius_l",
+      "joint": "radius_hand_l",
+      "coordinates": [
+        "wrist_flex_l",
+        "wrist_dev_l"
+      ]
+    }
+  },
+  "couplers": {
+    "knee_angle_r_beta": [
+      "knee_angle_r"
+    ],
+    "knee_angle_l_beta": [
+      "knee_angle_l"
+    ]
+  },
+  "muscles": {
+    "vasmed_r": {
+      "muscle": "vasmed_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "vasmed_r-P1",
+          "class": "PathPoint",
+          "body": "femur_r",
+          "depends_on": []
+        },
+        {
+          "name": "vasmed_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r",
+          "depends_on": []
+        },
+        {
+          "name": "vasmed_r-P3",
+          "class": "PathPoint",
+          "body": "patella_r",
+          "depends_on": []
+        },
+        {
+          "name": "vasmed_r-P4",
+          "class": "PathPoint",
+          "body": "patella_r",
+          "depends_on": []
+        },
+        {
+          "name": "vasmed_r-P5",
+          "class": "PathPoint",
+          "body": "tibia_r",
+          "depends_on": []
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExt_at_fem_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_r",
+        "knee_angle_r_beta"
+      ],
+      "point_dependency_coordinates_off_chain": [],
+      "flags": []
+    }
+  }
+}

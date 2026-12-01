@@ -1,0 +1,12 @@
+{
+  "run_dir": "audit-gait2392-lower-limb-r/20261201T050041Z-5c7cf1ac",
+  "opensim_version": "version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026",
+  "assembly_accuracy": 1e-13,
+  "rows_checked": 4600,
+  "rows_flagged_in_run": 0,
+  "max_abs_length_diff_m": 0.0,
+  "max_abs_solver_moment_arm_diff_m": 0.0,
+  "max_abs_fd_moment_arm_diff_m": 0.0,
+  "tolerance_m": 1e-07,
+  "status": "pass"
+}

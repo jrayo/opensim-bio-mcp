@@ -1,0 +1,117 @@
+{
+  "check": "inventory",
+  "check_version": 1,
+  "spanned_rule": "coordinates of the joints in the smallest subtree of the joint tree connecting the bodies of the path points and wrap objects, plus the coordinates that moving and conditional path points depend on, plus independent coordinates of coupler constraints whose dependent coordinate is in that set",
+  "spanned_rule_version": 2,
+  "joint_tree": {
+    "base": {
+      "parent": "ground",
+      "joint": "offset",
+      "coordinates": []
+    },
+    "r_humerus": {
+      "parent": "base",
+      "joint": "r_shoulder",
+      "coordinates": [
+        "r_shoulder_elev"
+      ]
+    },
+    "r_ulna_radius_hand": {
+      "parent": "r_humerus",
+      "joint": "r_elbow",
+      "coordinates": [
+        "r_elbow_flex"
+      ]
+    }
+  },
+  "couplers": {},
+  "muscles": {
+    "BIClong": {
+      "muscle": "BIClong",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "BIClong-P1",
+          "class": "PathPoint",
+          "body": "base",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P2",
+          "class": "PathPoint",
+          "body": "base",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P3",
+          "class": "PathPoint",
+          "body": "r_humerus",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P4",
+          "class": "PathPoint",
+          "body": "r_humerus",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P5",
+          "class": "PathPoint",
+          "body": "r_humerus",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P6",
+          "class": "PathPoint",
+          "body": "r_humerus",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P7",
+          "class": "PathPoint",
+          "body": "r_humerus",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P8",
+          "class": "PathPoint",
+          "body": "r_humerus",
+          "depends_on": []
+        },
+        {
+          "name": "BIClong-P9",
+          "class": "PathPoint",
+          "body": "r_ulna_radius_hand",
+          "depends_on": []
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 9
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "BIClonghh",
+          "type": "WrapEllipsoid",
+          "body": "r_humerus",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            2,
+            3
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "r_elbow_flex",
+        "r_shoulder_elev"
+      ],
+      "point_dependency_coordinates_off_chain": [],
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "manifest_version": "opensim-mcp/run-manifest/v1",
+  "kind": "audit",
+  "audit_id": "audit-rajagopallaiuhlrich2023-lower-limb-r",
+  "run_id": "20261201T045854Z-5eab829c",
+  "status": "succeeded",
+  "spec": {
+    "sha256": "5eab829cdd34a6446633c5a893664e572502bf2cfce374283aa31fc80950b035",
+    "schema_version": "opensim-mcp/audit/v1"
+  },
+  "software": {
+    "opensim_bio_mcp": "0.1.0.dev0",
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "mcp": "2.3.0",
+    "opensim": "version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026"
+  },
+  "source_checkout": {
+    "commit": "a9f1758683859dd0f29658bfca29d7048475b988",
+    "dirty": true
+  },
+  "numerics": {
+    "assembly_accuracy": 1e-13
+  },
+  "cost": {
+    "assemblies_budgeted": 2050,
+    "posture_evaluations": 2050,
+    "moment_arm_calls": 32800,
+    "sweep_wall_time_s": 49.00650762499936,
+    "wall_time_per_evaluation_s": 0.023905613475609443,
+    "note": "wall time includes moment-arm and wrap-state calls; machine-specific"
+  },
+  "n_findings": 68,
+  "warnings": [
+    "sweep of 'ankle_angle_r': 1 grid value(s) clipped to the stored range limits [-0.8726646259971648, 0.8726646259971648] (difference <= 1e-06)",
+    "posture flexed sets swept coordinate(s) ['ankle_angle_r', 'hip_flexion_r', 'knee_angle_r']; each sweep overrides its own coordinate"
+  ],
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python_implementation": "CPython"
+  },
+  "model": {
+    "registry_id": "rajagopal_lai_uhlrich2023",
+    "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec",
+    "git_blob_sha1": "d296dff62a1340a895dfe3a9ae8be03895b2e9f1",
+    "pinned_to_upstream": true,
+    "upstream_url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/RajagopalLaiUhlrich2023.osim"
+  },
+  "artifacts_sha256_from_manifest": {
+    "continuity.csv": "f7752a24c873cd0cd968694f82cfb88206ddd0859640069384f4f1c0b602529a",
+    "findings.jsonl": "eb01543700bd3b2b669a14b0505ceb26b706877f102f13b37fb44f0d82d85260",
+    "inventory.json": "ea71f67bf4d4fabc2fefc6f3fafe7def1bd68c7dffc92674d127d63d72b0dcf7",
+    "samples.csv": "20401e10eaa9d7c1d9a0c27c86dca1db1dbe9b1c1547ab603a0fe61158cc3f67",
+    "summary.json": "ad317ba4fcf51ab29292f14d185b7c86c3f92ba2445db5b6eb0b71e3ab8a1570",
+    "verification.json": "b592fbb28a565475b4844cb2669b47f94d9bf58b25bb0ae852434a97edb3fc1c",
+    "wrap_state.csv": "39e9bf356ace356817294391ec32e5695634695d6f6c64b7c99e9ba78e4c1e14"
+  },
+  "note": "Extract of the run's manifest.json. Removed: platform.python_executable, spec.source (local paths) and model provenance details other than the pinned URL and hashes. CSV files are gzip-compressed here; the hashes are of the uncompressed files."
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-review-refine-iliacus-hipflex-conditional-x16",
+  "title": "Phase-2 review: A4 grid refinement x16, iliacus_r about hip_flexion_r",
+  "model": {
+    "ref": "gait2392"
+  },
+  "muscles": [
+    "iliacus_r"
+  ],
+  "coordinates": [
+    "hip_flexion_r"
+  ],
+  "reference_postures": [
+    {
+      "id": "default",
+      "values": []
+    }
+  ],
+  "samples_per_coordinate": 49,
+  "ranges": {
+    "hip_flexion_r": {
+      "start": 0.6544984694978735,
+      "stop": 0.8508480103472357,
+      "unit": "rad"
+    }
+  },
+  "checks": [
+    "inventory",
+    "moment_arm_consistency",
+    "path_continuity",
+    "wrap_arc_chord"
+  ],
+  "notes": [
+    "Original flagged step [0.7199483164476609, 0.7853981633974483] rad (41-sample audit); refined grid step = original/16."
+  ]
+}

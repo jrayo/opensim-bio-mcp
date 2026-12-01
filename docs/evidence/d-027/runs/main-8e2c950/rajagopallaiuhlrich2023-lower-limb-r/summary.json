@@ -1,0 +1,473 @@
+{
+  "muscles_by_status": {
+    "flagged": 12,
+    "consistent": 68
+  },
+  "findings_by_check_and_class": {
+    "moment_arm_consistency:inconsistent": 64,
+    "moment_arm_consistency:inconclusive": 1,
+    "path_continuity:expected_event": 3
+  },
+  "n_findings": 68,
+  "muscles": {
+    "addbrev_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 6
+      },
+      "flags": []
+    },
+    "addlong_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 9
+      },
+      "flags": []
+    },
+    "addmagDist_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 7
+      },
+      "flags": []
+    },
+    "addmagIsch_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 8
+      },
+      "flags": []
+    },
+    "addmagMid_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 6
+      },
+      "flags": []
+    },
+    "addmagProx_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 6
+      },
+      "flags": []
+    },
+    "bflh_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "bfsh_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 2
+      },
+      "flags": [
+        "wrap_with_quadrant"
+      ]
+    },
+    "edl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ehl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "fdl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "fhl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "gaslat_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "gasmed_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax1_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 6,
+        "moment_arm_consistency:inconclusive": 1,
+        "path_continuity:expected_event": 1
+      },
+      "flags": [
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax2_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 7
+      },
+      "flags": []
+    },
+    "glmax3_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmed1_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmed2_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmed3_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmin1_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmin2_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmin3_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "grac_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 1
+      },
+      "flags": []
+    },
+    "iliacus_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 5
+      },
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "perbrev_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "perlong_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "piri_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "psoas_r": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 1
+      },
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "recfem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "sart_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "semimem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "semiten_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "soleus_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tfl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tibant_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tibpost_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vasint_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vaslat_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vasmed_r": {
+      "status": "consistent",
+      "findings": {
+        "path_continuity:expected_event": 2
+      },
+      "flags": []
+    },
+    "addbrev_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "addlong_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "addmagDist_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "addmagIsch_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "addmagMid_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "addmagProx_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "bflh_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "bfsh_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "edl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ehl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "fdl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "fhl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "gaslat_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "gasmed_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax1_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax2_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmax3_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmed1_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmed2_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmed3_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmin1_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmin2_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glmin3_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "grac_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "iliacus_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "perbrev_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "perlong_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "piri_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "psoas_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "recfem_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "sart_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "semimem_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "semiten_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "soleus_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tfl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tibant_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tibpost_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vasint_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vaslat_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "vasmed_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

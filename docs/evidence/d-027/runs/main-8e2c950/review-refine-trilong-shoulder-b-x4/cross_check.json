@@ -1,0 +1,12 @@
+{
+  "run_dir": "audit-review-refine-trilong-shoulder-b-x4/20261201T050656Z-21896165",
+  "opensim_version": "version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026",
+  "assembly_accuracy": 1e-13,
+  "rows_checked": 13,
+  "rows_flagged_in_run": 13,
+  "max_abs_length_diff_m": 0.0,
+  "max_abs_solver_moment_arm_diff_m": 0.0,
+  "max_abs_fd_moment_arm_diff_m": 0.0,
+  "tolerance_m": 1e-07,
+  "status": "pass"
+}

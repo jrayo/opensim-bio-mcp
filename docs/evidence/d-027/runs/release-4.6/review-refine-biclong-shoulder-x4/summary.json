@@ -1,0 +1,24 @@
+{
+  "muscles_by_status": {
+    "flagged": 1
+  },
+  "findings_by_check_and_class": {
+    "moment_arm_consistency:inconsistent": 1,
+    "path_continuity:unexplained_discontinuity": 1
+  },
+  "n_findings": 2,
+  "muscles": {
+    "BIClong": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 1,
+        "path_continuity:unexplained_discontinuity": 1
+      },
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-review-refine-biclong-shoulder-x4",
+  "title": "Phase-2 review: A4 grid refinement x4, BIClong about r_shoulder_elev",
+  "model": {
+    "ref": "arm26"
+  },
+  "muscles": [
+    "BIClong"
+  ],
+  "coordinates": [
+    "r_shoulder_elev"
+  ],
+  "reference_postures": [
+    {
+      "id": "default",
+      "values": []
+    }
+  ],
+  "samples_per_coordinate": 13,
+  "ranges": {
+    "r_shoulder_elev": {
+      "start": -1.57079633,
+      "stop": -1.2173671565,
+      "unit": "rad"
+    }
+  },
+  "checks": [
+    "inventory",
+    "moment_arm_consistency",
+    "path_continuity",
+    "wrap_arc_chord"
+  ],
+  "notes": [
+    "Original flagged step [-1.4529866055, -1.335176881] rad (41-sample audit); refined grid step = original/4."
+  ]
+}

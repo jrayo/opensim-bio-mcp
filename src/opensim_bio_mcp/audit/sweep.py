@@ -1,7 +1,7 @@
 """Sampling for the audit: 1-D sweeps of each coordinate from each reference posture.
 
 At every sample, for every muscle in scope: length, solver moment arm about the swept coordinate,
--dL/dq about it at two finite-difference steps (h and h/10), and the state of every engaged wrap
+-dL/dq about it at two finite-difference steps (h and a second step k*h), and the state of every engaged wrap
 (stored arc and the chord between its tangent points). One posture evaluation gives the lengths of
 all muscles, so the cost depends on coordinates, samples and postures, not on muscles.
 """
@@ -33,7 +33,7 @@ def wrap_state(gp, state, osim) -> list[dict[str, Any]]:
 
 def run_sweeps(lm: LoadedModel, *, coordinates: dict[str, list[float]], postures: dict[str, dict[str, float]],
                muscles: list[str], spanned: dict[str, list[str]], audited: set[str], fd_step: float,
-               osim) -> dict[str, Any]:
+               osim, second_step_factor: float = 2.0) -> dict[str, Any]:
     ctl = PostureController(lm)
     mus = {m: get_muscle(lm.model, m) for m in muscles}
     paths = {m: osim.GeometryPath.safeDownCast(mu.getPath()) for m, mu in mus.items() if m in audited}
@@ -70,7 +70,7 @@ def run_sweeps(lm: LoadedModel, *, coordinates: dict[str, list[float]], postures
                                           "muscle": m, **w, "shortfall_m": w["chord_m"] - w["arc_m"]})
                 fd = {}
                 schemes = {}
-                for tag, h in (("h", fd_step), ("h10", fd_step / 10)):
+                for tag, h in (("h", fd_step), ("h2", fd_step * second_step_factor)):
                     scheme, stencil = _fd_points(float(v), h, lo, hi)
                     acc = {m: 0.0 for m in mus}
                     for off, wgt in stencil:
@@ -93,8 +93,8 @@ def run_sweeps(lm: LoadedModel, *, coordinates: dict[str, list[float]], postures
                         "muscle": m, "audited": m in audited,
                         "spans": c in spanned.get(m, []),
                         "length_m": L0[m], "moment_arm_solver_m": r[m],
-                        "moment_arm_fd_h_m": fd["h"][m], "moment_arm_fd_h10_m": fd["h10"][m],
-                        "fd_scheme": schemes["h"],
+                        "moment_arm_fd_h_m": fd["h"][m], "moment_arm_fd_h2_m": fd["h2"][m],
+                        "fd_scheme": schemes["h"], "fd_scheme_h2": schemes["h2"],
                         "engaged_wraps": engaged.get(m, 0),
                         "max_posture_deviation": rep.max_deviation,
                     })

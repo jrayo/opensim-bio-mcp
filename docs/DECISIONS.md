@@ -203,3 +203,30 @@ two design revisions; not exposed through MCP.**
   audits; gait2392 as fourth model) before any MCP exposure. Open review items: the over-attribution
   case above; A3 records findings for muscles that do not span the swept coordinate (e.g. left
   gastrocnemii during right-side sweeps), which repeats the same wrap state per sweep.
+
+**D-027 · 2026-12-01 · Muscle-path audit, phase-2 review; gait2392 added; next milestone is a video from
+a real, reproducible muscle-driven simulation.**
+* **Review:** `docs/design/model-audit-review.md` (mathematics, evidence, alternatives, limitations for
+  each methodological choice). Evidence: `docs/evidence/d-027/` (36 runs on OpenSim 4.6 and `main`
+  8e2c950, all `succeeded`, all independent cross-checks `pass`; `compare.py` recomputes every number).
+* **Changes made, pending the researcher's sign-off:**
+  * A1/A2 v2: default second FD step 2h instead of h/10 (with h/10 the uncertainty estimate on clean
+    muscles reached 1.13e-4 m from assembly noise; with 2h 6.3e-6 m; flagged rows identical); new class
+    `discontinuity_in_stencil` from the step ratio (r_fd(h) − r_s)/(r_fd(2h) − r_s) ≈ 2.
+  * A3 v2: findings only for muscles that span the swept coordinate.
+  * A4 v2: the solver view must flag a step, corroborated by the FD view or by the step ratio; the
+    first variant (both views) missed conditional-point jumps and was corrected before these runs.
+  * Inventory rule v2: coordinates of moving and conditional path points are spanned.
+  * Known patterns v2: label only in the validated configuration (two engaged WrapCylinders); field
+    `attribution: conditions_met`. arm26 TRIlong is no longer labelled.
+  * Grid values within 1e-6 of a stored range limit are clipped to it, with a warning.
+* **Kept:** h = 1e-3 rad; tolerances 1e-4 m (A1/A2, as a stated reporting convention), 1e-6 m (A3),
+  1e-5 m (A4), with the margins and limits documented in the review.
+* **gait2392** pinned (opensim-models d9b05d4, `gait2392_thelen2003muscle.osim`, git blob ffea70cc; CC BY 3.0
+  per the file, not yet reviewed) and audited: no A1/A2 finding; conditional points give length jumps
+  of up to 0.57 mm at their switching angles.
+* **Research opportunities** (section 7 of the review) are documented and deliberately not investigated.
+* **Direction (researcher, 2026-11-30):** after the audit is reviewed and exposed through MCP, prioritise
+  Moco integration and the OpenSim-to-Blender pipeline; the next major milestone is a high-quality video
+  generated entirely from a real, reproducible muscle-driven simulation (ROADMAP). Proposed input:
+  opensim-core `example3DWalking` (measured walking data, scaled 80-muscle model), to be confirmed.

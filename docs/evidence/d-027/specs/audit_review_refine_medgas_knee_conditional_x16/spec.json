@@ -1,0 +1,37 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-review-refine-medgas-knee-conditional-x16",
+  "title": "Phase-2 review: A4 grid refinement x16, med_gas_r about knee_angle_r",
+  "model": {
+    "ref": "gait2392"
+  },
+  "muscles": [
+    "med_gas_r"
+  ],
+  "coordinates": [
+    "knee_angle_r"
+  ],
+  "reference_postures": [
+    {
+      "id": "default",
+      "values": []
+    }
+  ],
+  "samples_per_coordinate": 49,
+  "ranges": {
+    "knee_angle_r": {
+      "start": -0.8464846834999997,
+      "stop": -0.6763150812500003,
+      "unit": "rad"
+    }
+  },
+  "checks": [
+    "inventory",
+    "moment_arm_consistency",
+    "path_continuity",
+    "wrap_arc_chord"
+  ],
+  "notes": [
+    "Original flagged step [-0.7897614827499999, -0.7330382820000001] rad (41-sample audit); refined grid step = original/16."
+  ]
+}

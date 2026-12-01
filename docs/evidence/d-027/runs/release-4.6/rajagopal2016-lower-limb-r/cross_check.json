@@ -1,0 +1,12 @@
+{
+  "run_dir": "audit-rajagopal2016-lower-limb-r/20261201T045245Z-1fcdaa58",
+  "opensim_version": "version 4.6-2026-04-01-ba89560bc, build date 02:11:47 Apr  2 2026",
+  "assembly_accuracy": 1e-13,
+  "rows_checked": 5024,
+  "rows_flagged_in_run": 1179,
+  "max_abs_length_diff_m": 6.6328164072260165e-09,
+  "max_abs_solver_moment_arm_diff_m": 7.767786956193456e-11,
+  "max_abs_fd_moment_arm_diff_m": 2.1964297047816217e-10,
+  "tolerance_m": 1e-07,
+  "status": "pass"
+}

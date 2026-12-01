@@ -1,0 +1,40 @@
+{
+  "note": "Checks on the audit computation. Findings about the model are in findings.jsonl and summary.json and do not affect the run status.",
+  "checks": [
+    {
+      "id": "model_integrity",
+      "type": "software",
+      "status": "pass",
+      "summary": "model bytes match upstream-pinned git blob sha1",
+      "details": {
+        "sha256": "e2224d0044eb393b05d64926c3fa1682c451a9adc7f510e5517ef9958d3d41b9",
+        "git_blob_sha1": "2ff458149668bb2f0de24572f80658f8dd9db1d9"
+      }
+    },
+    {
+      "id": "posture_held",
+      "type": "numerical",
+      "status": "pass",
+      "summary": "max |achieved - requested| over 65 evaluations = 0 (tol 1e-06)",
+      "details": {
+        "deviation": 0.0,
+        "posture": null,
+        "coordinate": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "fd_convergence",
+      "type": "numerical",
+      "status": "pass",
+      "summary": "12/13 rows with |r_fd(h) - r_fd(2 h)| < 1e-05 m; 0 inconclusive rows",
+      "details": {
+        "fd_step": {
+          "value": 0.001,
+          "unit": "rad",
+          "second_step_factor": 2.0
+        }
+      }
+    }
+  ]
+}

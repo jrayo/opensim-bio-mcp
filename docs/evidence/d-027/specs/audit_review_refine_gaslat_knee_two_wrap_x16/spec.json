@@ -1,0 +1,53 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-review-refine-gaslat-knee-two-wrap-x16",
+  "title": "Phase-2 review: A4 grid refinement x16, gaslat_r about knee_angle_r",
+  "model": {
+    "ref": "rajagopal2016"
+  },
+  "muscles": [
+    "gaslat_r"
+  ],
+  "coordinates": [
+    "knee_angle_r"
+  ],
+  "reference_postures": [
+    {
+      "id": "flexed",
+      "values": [
+        {
+          "coordinate": "hip_flexion_r",
+          "value": 45,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "knee_angle_r",
+          "value": 60,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "ankle_angle_r",
+          "value": 10,
+          "unit": "deg"
+        }
+      ]
+    }
+  ],
+  "samples_per_coordinate": 33,
+  "ranges": {
+    "knee_angle_r": {
+      "start": 0.0,
+      "stop": 0.10472,
+      "unit": "rad"
+    }
+  },
+  "checks": [
+    "inventory",
+    "moment_arm_consistency",
+    "path_continuity",
+    "wrap_arc_chord"
+  ],
+  "notes": [
+    "Original flagged step [0.0, 0.05236] rad (41-sample audit); refined grid step = original/16."
+  ]
+}

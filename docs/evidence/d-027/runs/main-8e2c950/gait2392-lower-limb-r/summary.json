@@ -1,0 +1,561 @@
+{
+  "muscles_by_status": {
+    "consistent": 90,
+    "inconclusive": 2
+  },
+  "findings_by_check_and_class": {
+    "path_continuity:possible_point_state_change": 10,
+    "moment_arm_consistency:discontinuity_in_stencil": 4
+  },
+  "n_findings": 14,
+  "muscles": {
+    "glut_med1_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_med2_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_med3_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_min1_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_min2_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_min3_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "semimem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "semiten_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "bifemlh_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "bifemsh_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "sar_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_long_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_brev_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_mag1_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_mag2_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_mag3_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tfl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "pect_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "grac_r": {
+      "status": "consistent",
+      "findings": {
+        "path_continuity:possible_point_state_change": 2
+      },
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "glut_max1_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_max2_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_max3_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "iliacus_r": {
+      "status": "inconclusive",
+      "findings": {
+        "moment_arm_consistency:discontinuity_in_stencil": 2,
+        "path_continuity:possible_point_state_change": 2
+      },
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "psoas_r": {
+      "status": "inconclusive",
+      "findings": {
+        "moment_arm_consistency:discontinuity_in_stencil": 2
+      },
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "quad_fem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "gem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "peri_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "rect_fem_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "vas_med_r": {
+      "status": "consistent",
+      "findings": {
+        "path_continuity:possible_point_state_change": 2
+      },
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "vas_int_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "vas_lat_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "med_gas_r": {
+      "status": "consistent",
+      "findings": {
+        "path_continuity:possible_point_state_change": 2
+      },
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "lat_gas_r": {
+      "status": "consistent",
+      "findings": {
+        "path_continuity:possible_point_state_change": 2
+      },
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "soleus_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tib_post_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "flex_dig_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "flex_hal_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tib_ant_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "per_brev_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "per_long_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "per_tert_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ext_dig_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ext_hal_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_med1_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_med2_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_med3_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_min1_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_min2_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_min3_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "semimem_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "semiten_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "bifemlh_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "bifemsh_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "sar_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_long_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_brev_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_mag1_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_mag2_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "add_mag3_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tfl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "pect_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "grac_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "glut_max1_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_max2_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "glut_max3_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "iliacus_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "psoas_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "quad_fem_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "gem_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "peri_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "rect_fem_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "vas_med_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "vas_int_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "vas_lat_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "moving_points",
+        "conditional_points"
+      ]
+    },
+    "med_gas_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "lat_gas_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": [
+        "conditional_or_moving_points",
+        "conditional_points"
+      ]
+    },
+    "soleus_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tib_post_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "flex_dig_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "flex_hal_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "tib_ant_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "per_brev_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "per_long_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "per_tert_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ext_dig_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ext_hal_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ercspn_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "ercspn_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "intobl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "intobl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "extobl_r": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "extobl_l": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

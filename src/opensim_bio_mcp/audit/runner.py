@@ -52,12 +52,13 @@ CLASSIFICATION = {
 }
 
 SAMPLE_COLUMNS = ["posture", "coordinate", "sample", "value", "value_deg", "muscle", "audited", "spans", "check",
-                  "length_m", "moment_arm_solver_m", "moment_arm_fd_h_m", "moment_arm_fd_h10_m", "fd_scheme",
+                  "length_m", "moment_arm_solver_m", "moment_arm_fd_h_m", "moment_arm_fd_h2_m", "fd_scheme", "fd_scheme_h2", "step_ratio",
                   "fd_converged", "fd_uncertainty_m", "abs_diff_m", "nonzero", "engaged_wraps", "classification",
                   "max_posture_deviation"]
 WRAP_COLUMNS = ["posture", "coordinate", "sample", "value", "muscle", "wrap_object", "arc_m", "chord_m", "shortfall_m"]
 CONT_COLUMNS = ["posture", "coordinate", "muscle", "sample", "sample_next", "value", "value_next", "residual_m",
-                "smooth_error_estimate_m", "engaged_wraps", "classification"]
+                "residual_fd_m", "residual_solver_m", "smooth_error_estimate_m",
+                "smooth_error_estimate_solver_m", "engaged_wraps", "classification"]
 
 
 def _resolve(ws: Workspace, spec: AuditSpec) -> ResolvedModel:
@@ -100,9 +101,15 @@ def validate_against_model(spec: AuditSpec, lm: LoadedModel) -> dict[str, Any]:
         except OpenSimMCPError as exc:
             problems.append(f"range for '{c}': {exc}")
             continue
-        if min(g) < lo - 1e-12 or max(g) > hi + 1e-12:
+        if min(g) < lo - DEFAULT_POSTURE_TOL or max(g) > hi + DEFAULT_POSTURE_TOL:
             problems.append(f"sweep of '{c}' leaves its range [{lo:.6g}, {hi:.6g}] (native units)")
             continue
+        # range limits are stored with finite precision (e.g. 2.0944 for 120 deg): clip within the posture tolerance
+        clipped = [min(max(v, lo), hi) for v in g]
+        if clipped != g:
+            warnings.append(f"sweep of '{c}': {sum(a != b for a, b in zip(g, clipped))} grid value(s) clipped to the "
+                            f"stored range limits [{lo!r}, {hi!r}] (difference <= {DEFAULT_POSTURE_TOL:g})")
+            g = clipped
         grids[c] = g
     postures: dict[str, dict[str, float]] = {}
     for p in spec.reference_postures:
@@ -183,15 +190,18 @@ def run_audit(ws: Workspace, spec_path: str | Path, *, make_figures: bool = True
         fd_step = to_native(spec.tolerances.fd_step.value, spec.tolerances.fd_step.unit, "rotational")
         t0 = time.perf_counter()
         sw = run_sweeps(lm, coordinates=res["grids"], postures=res["postures"], muscles=res["muscles"],
-                        spanned=spanned, audited=audited, fd_step=fd_step, osim=osim)
+                        spanned=spanned, audited=audited, fd_step=fd_step, osim=osim,
+                        second_step_factor=spec.tolerances.fd_step.second_step_factor)
         wall = time.perf_counter() - t0
         tol = spec.tolerances
-        ck.classify_rows(sw["rows"], tol.moment_arm_abs_m)
+        ck.classify_rows(sw["rows"], tol.moment_arm_abs_m, tol.fd_step.second_step_factor)
         point_state = {m for m, r in inv["muscles"].items() if "conditional_or_moving_points" in r.get("flags", [])}
         cont = ck.continuity_rows(sw["rows"], tol.continuity_length_abs_m, point_state)
-        findings = ck.findings_from(sw["rows"], cont, sw["wrap_rows"], tol.wrap_chord_abs_m, list(spec.checks))
+        findings = ck.findings_from(sw["rows"], cont, sw["wrap_rows"], tol.wrap_chord_abs_m, list(spec.checks),
+                                    spanned=spanned)
+        wrap_types = {w["wrap_object"]: w["type"] for rec in inv["muscles"].values() for w in rec.get("wraps", [])}
         ck.match_patterns(findings, sw["wrap_rows"], tol.wrap_chord_abs_m,
-                          manifest["software"].get("opensim"), ck.load_known_patterns())
+                          manifest["software"].get("opensim"), ck.load_known_patterns(), wrap_types=wrap_types)
 
         _write_csv(run_dir / "samples.csv", sw["rows"], SAMPLE_COLUMNS)
         _write_csv(run_dir / "wrap_state.csv", sw["wrap_rows"], WRAP_COLUMNS)
@@ -256,7 +266,7 @@ def _verification(rm: ResolvedModel, sw: dict, spec: AuditSpec) -> dict:
                      f"{worst['deviation']:.3g} (tol {DEFAULT_POSTURE_TOL:g})"),
          "details": worst},
         {"id": "fd_convergence", "type": "numerical", "status": "pass" if not inconclusive else "warn",
-         "summary": (f"{converged}/{len(audited)} rows with |r_fd(h) - r_fd(h/10)| < "
+         "summary": (f"{converged}/{len(audited)} rows with |r_fd(h) - r_fd({spec.tolerances.fd_step.second_step_factor:g} h)| < "
                      f"{spec.tolerances.moment_arm_abs_m / 10:g} m; {len(inconclusive)} inconclusive rows"),
          "details": {"fd_step": spec.tolerances.fd_step.model_dump()}},
     ]

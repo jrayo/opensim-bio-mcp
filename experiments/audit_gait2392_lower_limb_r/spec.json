@@ -1,0 +1,70 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-gait2392-lower-limb-r",
+  "title": "gait2392 right lower limb, all muscles, default and flexed reference postures (phase 2, fourth model)",
+  "model": {
+    "ref": "gait2392"
+  },
+  "muscles": "all",
+  "coordinates": [
+    "hip_flexion_r",
+    "hip_adduction_r",
+    "hip_rotation_r",
+    "knee_angle_r",
+    "ankle_angle_r"
+  ],
+  "reference_postures": [
+    {
+      "id": "default",
+      "description": "model default posture",
+      "values": []
+    },
+    {
+      "id": "flexed",
+      "description": "hip flexion 45 deg, knee -60 deg (gait2392: flexion is negative), ankle 10 deg",
+      "values": [
+        {
+          "coordinate": "hip_flexion_r",
+          "value": 45,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "knee_angle_r",
+          "value": -60,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "ankle_angle_r",
+          "value": 10,
+          "unit": "deg"
+        }
+      ]
+    }
+  ],
+  "samples_per_coordinate": 41,
+  "ranges": {
+    "hip_flexion_r": {
+      "start": -30,
+      "stop": 120,
+      "unit": "deg"
+    },
+    "hip_adduction_r": {
+      "start": -50,
+      "stop": 30,
+      "unit": "deg"
+    },
+    "hip_rotation_r": {
+      "start": -40,
+      "stop": 40,
+      "unit": "deg"
+    },
+    "ankle_angle_r": {
+      "start": -40,
+      "stop": 30,
+      "unit": "deg"
+    }
+  },
+  "notes": [
+    "gait2392's hip limits are +/-120 deg on all three axes; hip and ankle are swept over Rajagopal2016's limits for comparability. The knee is swept over its full range (-120..10 deg)."
+  ]
+}

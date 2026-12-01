@@ -1,0 +1,117 @@
+
+== 0. Evidence integrity: copied files vs the sha256 recorded in each run manifest
+   252 files checked, 0 mismatches
+
+== 1. Runs: status, muscles by status, independent cross-check
+   [main-8e2c950] arm26: succeeded; {'flagged': 3, 'consistent': 3}; cross-check pass (178 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [main-8e2c950] gait2392-lower-limb-r: succeeded; {'consistent': 90, 'inconclusive': 2}; cross-check pass (4600 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [main-8e2c950] rajagopal2016-knee-golden: succeeded; {'consistent': 10, 'flagged': 2}; cross-check pass (237 rows, max diffs 6.3e-15/3.4e-15/7.5e-12 m)
+   [main-8e2c950] rajagopal2016-lower-limb-r: succeeded; {'flagged': 12, 'consistent': 68}; cross-check pass (4819 rows, max diffs 6.6e-09/7.8e-11/2.2e-10 m)
+   [main-8e2c950] rajagopallaiuhlrich2023-lower-limb-r: succeeded; {'flagged': 12, 'consistent': 68}; cross-check pass (4821 rows, max diffs 6.1e-09/7.8e-11/2.1e-10 m)
+   [main-8e2c950] review-refine-gaslat-knee-two-wrap-x16: succeeded; {'consistent': 1}; cross-check pass (4 rows, max diffs 3.2e-15/6.5e-16/1.1e-11 m)
+   [main-8e2c950] review-refine-gaslat-knee-two-wrap-x4: succeeded; {'consistent': 1}; cross-check pass (1 rows, max diffs 2.2e-15/3.5e-18/1.1e-11 m)
+   [main-8e2c950] review-refine-trilong-shoulder-a-x16: succeeded; {'flagged': 1}; cross-check pass (48 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [main-8e2c950] review-refine-trilong-shoulder-a-x4: succeeded; {'flagged': 1}; cross-check pass (12 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [main-8e2c950] review-refine-trilong-shoulder-b-x16: succeeded; {'flagged': 1}; cross-check pass (48 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [main-8e2c950] review-refine-trilong-shoulder-b-x4: succeeded; {'flagged': 1}; cross-check pass (13 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] arm26: succeeded; {'flagged': 3, 'consistent': 3}; cross-check pass (178 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] gait2392-lower-limb-r: succeeded; {'consistent': 90, 'inconclusive': 2}; cross-check pass (4600 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] rajagopal2016-knee-golden: succeeded; {'consistent': 8, 'flagged': 4}; cross-check pass (288 rows, max diffs 6.3e-15/3.4e-15/7.5e-12 m)
+   [release-4.6] rajagopal2016-lower-limb-r: succeeded; {'flagged': 14, 'consistent': 66}; cross-check pass (5024 rows, max diffs 6.6e-09/7.8e-11/2.2e-10 m)
+   [release-4.6] rajagopallaiuhlrich2023-lower-limb-r: succeeded; {'flagged': 14, 'consistent': 66}; cross-check pass (5087 rows, max diffs 6.1e-09/7.8e-11/2.1e-10 m)
+   [release-4.6] review-fd01x-rajagopal2016-knee-golden: succeeded; {'consistent': 8, 'flagged': 4}; cross-check pass (288 rows, max diffs 7.8e-15/5.2e-15/7.6e-12 m)
+   [release-4.6] review-fd01x-rajagopal2016-lower-limb-r: succeeded; {'flagged': 13, 'consistent': 66, 'inconclusive': 1}; cross-check pass (5025 rows, max diffs 6.6e-09/7.1e-11/6.8e-08 m)
+   [release-4.6] review-fd2x-rajagopal2016-knee-golden: succeeded; {'consistent': 8, 'flagged': 4}; cross-check pass (288 rows, max diffs 6.3e-15/3.4e-15/7.5e-12 m)
+   [release-4.6] review-fd2x-rajagopal2016-lower-limb-r: succeeded; {'flagged': 14, 'consistent': 66}; cross-check pass (5024 rows, max diffs 6.6e-09/7.8e-11/2.2e-10 m)
+   [release-4.6] review-refine-biclong-shoulder-x16: succeeded; {'flagged': 1}; cross-check pass (34 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-biclong-shoulder-x4: succeeded; {'flagged': 1}; cross-check pass (10 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-gaslat-knee-two-wrap-x16: succeeded; {'flagged': 1}; cross-check pass (33 rows, max diffs 5.2e-15/2.2e-15/1.1e-11 m)
+   [release-4.6] review-refine-gaslat-knee-two-wrap-x4: succeeded; {'flagged': 1}; cross-check pass (9 rows, max diffs 1.8e-15/2.5e-15/1.1e-11 m)
+   [release-4.6] review-refine-glmax1-hiprot-wrap-engage-x16: succeeded; {'flagged': 1}; cross-check pass (10 rows, max diffs 2.1e-15/2.0e-14/0.0e+00 m)
+   [release-4.6] review-refine-glmax1-hiprot-wrap-engage-x4: succeeded; {'flagged': 1}; cross-check pass (4 rows, max diffs 1.7e-16/5.6e-14/0.0e+00 m)
+   [release-4.6] review-refine-iliacus-hipflex-conditional-x16: succeeded; {'inconclusive': 1}; cross-check pass (5 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-iliacus-hipflex-conditional-x4: succeeded; {'inconclusive': 1}; cross-check pass (2 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-medgas-knee-conditional-x16: succeeded; {'inconclusive': 1}; cross-check pass (5 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-medgas-knee-conditional-x4: succeeded; {'consistent': 1}; cross-check pass (2 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-trilong-shoulder-a-x16: succeeded; {'flagged': 1}; cross-check pass (49 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-trilong-shoulder-a-x4: succeeded; {'flagged': 1}; cross-check pass (13 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-trilong-shoulder-b-x16: succeeded; {'flagged': 1}; cross-check pass (46 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-trilong-shoulder-b-x4: succeeded; {'flagged': 1}; cross-check pass (13 rows, max diffs 0.0e+00/0.0e+00/0.0e+00 m)
+   [release-4.6] review-refine-vasmed-knee-wrap-engage-x16: succeeded; {'consistent': 1}; cross-check pass (5 rows, max diffs 3.1e-15/5.4e-15/0.0e+00 m)
+   [release-4.6] review-refine-vasmed-knee-wrap-engage-x4: succeeded; {'consistent': 1}; cross-check pass (2 rows, max diffs 1.1e-16/6.2e-17/0.0e+00 m)
+
+== 2. Golden cases 1-2 still hold: audit vs knee experiment rows (../d-024)
+   release-4.6: experiment failing 86, audit flagged 86, identical True; classes {'consistent': 1930, 'inconsistent': 86}
+   main-8e2c950: experiment failing 26, audit flagged 26, identical True; classes {'consistent': 1990, 'inconsistent': 26}
+
+== 3a. Noise floor: A1 rows of muscles without wraps or moving/conditional points (OpenSim 4.6)
+   rajagopal2016-lower-limb-r: 38 muscles, 3444 rows; max posture deviation 9.05e-08 rad; d p50 2.25e-09, p99 4.47e-06, max 1.24e-05 m; noise model max|r|*dq_dev/h = 0.097*9.05e-08/0.001 = 8.79e-06 m
+   rajagopallaiuhlrich2023-lower-limb-r: 38 muscles, 3444 rows; max posture deviation 9.05e-08 rad; d p50 2.39e-09, p99 4.10e-06, max 1.22e-05 m; noise model max|r|*dq_dev/h = 0.095*9.05e-08/0.001 = 8.58e-06 m
+   gait2392-lower-limb-r: 70 muscles, 6314 rows; max posture deviation 0.00e+00 rad; d p50 2.33e-09, p99 1.91e-08, max 1.59e-07 m; noise model max|r|*dq_dev/h = 0.090*0.00e+00/0.001 = 0.00e+00 m
+   arm26: 1 muscles, 164 rows; max posture deviation 0.00e+00 rad; d p50 4.13e-09, p99 3.28e-08, max 3.28e-08 m; noise model max|r|*dq_dev/h = 0.049*0.00e+00/0.001 = 0.00e+00 m
+
+== 3b. Second FD step h/10 vs 2h (same h = 1e-3 rad), Rajagopal2016, OpenSim 4.6
+   knee-golden h/10: clean u p50 3.34e-09 p99 1.36e-05 max 3.61e-05 m; flagged rows 86; {'consistent': 1930, 'inconsistent': 85, 'inconclusive': 1}
+   knee-golden 2h  : clean u p50 1.00e-08 p99 7.85e-07 max 2.00e-06 m; flagged rows 86; {'consistent': 1930, 'inconsistent': 86}
+   knee-golden: same flagged rows True; max |r_fd(h)| difference between runs 1.14e-12 m
+   lower-limb-r h/10: clean u p50 2.23e-09 p99 4.03e-05 max 1.13e-04 m; flagged rows 1181; {'inconsistent': 1169, 'consistent': 31619, 'inconclusive': 11, 'discontinuity_in_stencil': 1}
+   lower-limb-r 2h  : clean u p50 6.75e-09 p99 2.27e-06 max 6.31e-06 m; flagged rows 1181; {'inconsistent': 1177, 'consistent': 31619, 'inconclusive': 2, 'discontinuity_in_stencil': 2}
+   lower-limb-r: same flagged rows True; max |r_fd(h)| difference between runs 6.74e-08 m
+
+== 3c. Tolerance sensitivity, Rajagopal2016 lower limb, OpenSim 4.6 (A1 pairs = muscle x coordinate)
+   pairs by max d: [0e+00,1e-06):2  [1e-06,1e-05):49  [1e-05,2e-05):6  [2e-05,5e-05):8  [5e-05,1e-04):3  [1e-04,2e-04):5  [2e-04,5e-04):15  [5e-04,1e-03):6  [1e-03,1e-02):3  [1e-02,1e+00):2
+   tol 2e-05 m: 42 pairs, 18 muscles
+   tol 5e-05 m: 34 pairs, 14 muscles
+   tol 1e-04 m: 30 pairs, 14 muscles
+   tol 2e-04 m: 25 pairs, 13 muscles
+   tol 5e-04 m: 11 pairs, 7 muscles
+   tol 1e-03 m: 5 pairs, 4 muscles
+   pairs with 2e-5 <= max d < 1e-4: semimem_r/hip_rotation_r 0.023 mm (1 wrap), vaslat_r/knee_angle_r 0.024 mm (1 wrap), grac_r/hip_rotation_r 0.025 mm (1 wrap), iliacus_r/hip_flexion_r 0.025 mm (1 wrap), glmax3_r/hip_flexion_r 0.034 mm (1 wrap), semiten_r/hip_adduction_r 0.039 mm (1 wrap), grac_r/hip_adduction_r 0.043 mm (1 wrap), semiten_r/hip_rotation_r 0.047 mm (1 wrap), psoas_r/hip_rotation_r 0.052 mm (1 wrap), psoas_r/hip_flexion_r 0.075 mm (1 wrap), gaslat_r/ankle_angle_r 0.097 mm (2 wrap)
+
+== 3d. Wrap arc vs chord: largest shortfall (chord - arc); negative = arc longer than chord
+   [release-4.6] rajagopal2016-lower-limb-r: 30 single-wrap muscles, max shortfall -1.56e-14 m; multi-wrap {'gaslat_l': '1.97e-03', 'gaslat_r': '1.98e-03', 'gasmed_l': '5.14e-03', 'gasmed_r': '5.14e-03'}
+   [release-4.6] rajagopallaiuhlrich2023-lower-limb-r: 30 single-wrap muscles, max shortfall -1.56e-14 m; multi-wrap {'gaslat_l': '6.42e-03', 'gaslat_r': '6.43e-03', 'gasmed_l': '7.29e-03', 'gasmed_r': '7.30e-03'}
+   [release-4.6] arm26: 4 single-wrap muscles, max shortfall -2.39e-18 m; multi-wrap {'TRIlong': '6.41e-05'}
+   [main-8e2c950] rajagopal2016-lower-limb-r: 30 single-wrap muscles, max shortfall -1.56e-14 m; multi-wrap {'gaslat_l': '-5.97e-06', 'gaslat_r': '-1.10e-08', 'gasmed_l': '-7.56e-05', 'gasmed_r': '-1.28e-08'}
+   [main-8e2c950] rajagopallaiuhlrich2023-lower-limb-r: 30 single-wrap muscles, max shortfall -1.56e-14 m; multi-wrap {'gaslat_l': '-1.47e-04', 'gaslat_r': '-2.02e-08', 'gasmed_l': '-6.38e-04', 'gasmed_r': '-6.59e-08'}
+   [main-8e2c950] arm26: 4 single-wrap muscles, max shortfall -2.39e-18 m; multi-wrap {'TRIlong': '1.63e-17'}
+
+== 4. Continuity: grid refinement of flagged steps (x4 and x16 finer than the 41-sample audits)
+   residual = max over the refined window of |dL + mean(r) dq|, r from FD and from the solver; order p = log(res_x4/res_x16)/log 4: ~0 length jump, ~1 slope kink, >=2 smooth
+   biclong-shoulder             [release-4.6] FD 5.93e-04->8.52e-04 p=-0.26; solver 2.65e-04->4.55e-04 p=-0.39; worst x16 step -78.609..-78.188 deg; A4 v2 classes x16 {'consistent': 47, 'unexplained_discontinuity': 1}
+   gaslat-knee-two-wrap         [main-8e2c950] FD 7.99e-09->9.01e-09 p=-0.09; solver 5.16e-08->1.94e-08 p= 0.71; worst x16 step 5.063..5.250 deg; A4 v2 classes x16 {'consistent': 32}
+   gaslat-knee-two-wrap         [release-4.6] FD 6.35e-06->2.46e-06 p= 0.68; solver 1.53e-04->3.93e-05 p= 0.98; worst x16 step 0.000..0.188 deg; A4 v2 classes x16 {'consistent': 32}
+   glmax1-hiprot-wrap-engage    [release-4.6] FD 1.90e-05->6.77e-06 p= 0.75; solver 1.53e-05->1.10e-05 p= 0.24; worst x16 step -30.125..-30.000 deg; A4 v2 classes x16 {'consistent': 47, 'expected_event': 1}
+   iliacus-hipflex-conditional  [release-4.6] FD 2.31e-03->5.78e-04 p= 1.00; solver 5.79e-04->5.67e-04 p= 0.01; worst x16 step 45.000..45.234 deg; A4 v2 classes x16 {'consistent': 47, 'possible_point_state_change': 1}
+   medgas-knee-conditional      [release-4.6] FD 3.63e-04->3.21e-04 p= 0.09; solver 3.63e-04->3.63e-04 p= 0.00; worst x16 step -45.047..-44.844 deg; A4 v2 classes x16 {'consistent': 47, 'possible_point_state_change': 1}
+   trilong-shoulder-a           [main-8e2c950] FD 9.93e-06->2.46e-06 p= 1.01; solver 1.46e-05->3.81e-06 p= 0.97; worst x16 step 78.328..78.750 deg; A4 v2 classes x16 {'consistent': 48}
+   trilong-shoulder-a           [release-4.6] FD 2.68e-03->2.68e-03 p=-0.00; solver 2.74e-03->2.70e-03 p= 0.01; worst x16 step 70.734..71.156 deg; A4 v2 classes x16 {'consistent': 47, 'unexplained_discontinuity': 1}
+   trilong-shoulder-b           [main-8e2c950] FD 8.31e-04->7.05e-04 p= 0.12; solver 7.98e-04->7.36e-04 p= 0.06; worst x16 step 112.922..113.344 deg; A4 v2 classes x16 {'consistent': 44, 'unexplained_discontinuity': 4}
+   trilong-shoulder-b           [release-4.6] FD 7.48e-04->7.55e-04 p=-0.01; solver 1.23e-03->8.28e-04 p= 0.28; worst x16 step 112.922..113.344 deg; A4 v2 classes x16 {'consistent': 41, 'unexplained_discontinuity': 7}
+   vasmed-knee-wrap-engage      [release-4.6] FD 4.91e-07->1.28e-08 p= 2.63; solver 4.90e-07->4.12e-09 p= 3.45; worst x16 step 92.750..92.969 deg; A4 v2 classes x16 {'consistent': 48}
+
+== 5. Spanned-coordinate rule vs measured dependence (max |-dL/dq| > 1e-4 m anywhere in the sweep), OpenSim 4.6
+   rajagopal2016-lower-limb-r: 400 pairs; spanned & dependent 99, spanned & inert 0, not spanned & independent 301, NOT spanned & dependent 0; solver-only non-zero outside the spanned set: ['gaslat_r/hip_adduction_r', 'gaslat_r/hip_rotation_r', 'gasmed_r/hip_adduction_r', 'gasmed_r/hip_flexion_r', 'gasmed_r/hip_rotation_r']; point coordinates off chain: none
+   rajagopallaiuhlrich2023-lower-limb-r: 400 pairs; spanned & dependent 99, spanned & inert 0, not spanned & independent 301, NOT spanned & dependent 0; solver-only non-zero outside the spanned set: ['gaslat_r/hip_adduction_r', 'gaslat_r/hip_flexion_r', 'gaslat_r/hip_rotation_r', 'gasmed_r/hip_adduction_r', 'gasmed_r/hip_flexion_r', 'gasmed_r/hip_rotation_r']; point coordinates off chain: none
+   gait2392-lower-limb-r: 460 pairs; spanned & dependent 106, spanned & inert 0, not spanned & independent 354, NOT spanned & dependent 0; solver-only non-zero outside the spanned set: none; point coordinates off chain: none
+   arm26: 12 pairs; spanned & dependent 9, spanned & inert 0, not spanned & independent 3, NOT spanned & dependent 0; solver-only non-zero outside the spanned set: none; point coordinates off chain: none
+
+== 6. Known-pattern labels and step-ratio diagnosis in the base runs
+   [release-4.6] rajagopal2016-lower-limb-r: labelled ['gaslat_r', 'gasmed_r']; outside validated configuration none; discontinuity_in_stencil rows 2 at [('gaslat_r', 'ankle_angle_r', 10.75), ('gasmed_r', 'ankle_angle_r', 28.25)]
+   [release-4.6] rajagopallaiuhlrich2023-lower-limb-r: labelled ['gaslat_r', 'gasmed_r']; outside validated configuration none; discontinuity_in_stencil rows 9 at [('gaslat_r', 'ankle_angle_r', 30.0), ('gaslat_r', 'ankle_angle_r', 42.5), ('gaslat_r', 'ankle_angle_r', 47.5), ('gasmed_r', 'ankle_angle_r', -47.5), ('gasmed_r', 'ankle_angle_r', -42.5), ('gasmed_r', 'ankle_angle_r', -32.5), ('gasmed_r', 'ankle_angle_r', -27.5), ('gasmed_r', 'ankle_angle_r', 25.0), ('gasmed_r', 'ankle_angle_r', 45.0)]
+   [release-4.6] gait2392-lower-limb-r: labelled none; outside validated configuration none; discontinuity_in_stencil rows 4 at [('iliacus_r', 'hip_flexion_r', 45.0), ('psoas_r', 'hip_flexion_r', 45.0)]
+   [release-4.6] arm26: labelled none; outside validated configuration [('TRIlong', 'evidence resembles two_engaged_wraps_getlength, but the enga')]; discontinuity_in_stencil rows 0 at -
+   [main-8e2c950] rajagopal2016-lower-limb-r: labelled none; outside validated configuration none; discontinuity_in_stencil rows 0 at -
+   [main-8e2c950] rajagopallaiuhlrich2023-lower-limb-r: labelled none; outside validated configuration none; discontinuity_in_stencil rows 0 at -
+   [main-8e2c950] gait2392-lower-limb-r: labelled none; outside validated configuration none; discontinuity_in_stencil rows 4 at [('iliacus_r', 'hip_flexion_r', 45.0), ('psoas_r', 'hip_flexion_r', 45.0)]
+   [main-8e2c950] arm26: labelled none; outside validated configuration none; discontinuity_in_stencil rows 0 at -
+
+== 7. Largest A1/A2 findings per muscle (inconsistent), base runs
+   [release-4.6] rajagopal2016-lower-limb-r: gasmed_r moment 17.980, gaslat_r moment 11.730, glmax1_r moment 4.028, glmax2_r moment 1.591, addmagDist_r moment 0.773, addmagProx_r moment 0.725, addmagMid_r moment 0.619, gasmed_r uncros 0.468, bfsh_r moment 0.456, iliacus_r moment 0.452, psoas_r moment 0.447, addmagIsch_r moment 0.441, addbrev_r moment 0.355, addlong_r moment 0.313, gaslat_r uncros 0.175, grac_r moment 0.119 (mm)
+   [release-4.6] rajagopallaiuhlrich2023-lower-limb-r: gasmed_r moment 16.819, gaslat_r moment 14.626, glmax1_r moment 4.028, glmax2_r moment 1.591, gasmed_r uncros 0.833, addmagDist_r moment 0.773, addmagProx_r moment 0.725, addmagMid_r moment 0.619, iliacus_r moment 0.452, psoas_r moment 0.447, addmagIsch_r moment 0.441, gaslat_r uncros 0.406, addbrev_r moment 0.355, bfsh_r moment 0.338, addlong_r moment 0.313, grac_r moment 0.115 (mm)
+   [release-4.6] gait2392-lower-limb-r: none (mm)
+   [release-4.6] arm26: TRIlong moment 13.617, BIClong moment 0.400, BRA moment 0.154 (mm)
+   [main-8e2c950] rajagopal2016-lower-limb-r: glmax1_r moment 4.028, glmax2_r moment 1.591, addmagDist_r moment 0.773, addmagProx_r moment 0.725, addmagMid_r moment 0.619, bfsh_r moment 0.456, iliacus_r moment 0.452, psoas_r moment 0.447, addmagIsch_r moment 0.441, addbrev_r moment 0.355, addlong_r moment 0.313, grac_r moment 0.119 (mm)
+   [main-8e2c950] rajagopallaiuhlrich2023-lower-limb-r: glmax1_r moment 4.028, glmax2_r moment 1.591, addmagDist_r moment 0.773, addmagProx_r moment 0.725, addmagMid_r moment 0.619, iliacus_r moment 0.452, psoas_r moment 0.447, addmagIsch_r moment 0.441, addbrev_r moment 0.355, bfsh_r moment 0.338, addlong_r moment 0.313, grac_r moment 0.115 (mm)
+   [main-8e2c950] gait2392-lower-limb-r: none (mm)
+   [main-8e2c950] arm26: TRIlong moment 7.075, BIClong moment 0.400, BRA moment 0.154 (mm)
