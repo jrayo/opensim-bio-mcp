@@ -27,7 +27,8 @@
   wrappers in `server/app.py`. Never add generic exec or shell tools.
 * Every new path argument goes through `Workspace.resolve`.
 * Units: SI internally (rad, m, N). Accept deg only with an explicit unit field.
-* Record decisions in `docs/DECISIONS.md` and keep `docs/ROADMAP.md` current.
+* Record decisions in `docs/DECISIONS.md` and keep `docs/ROADMAP.md` current. Rules for the log,
+  evidence folders and design documents are in `CONTRIBUTING.md`.
 * Tests: `pytest` (unit + MCP); `pytest -m opensim` needs the real bindings.
 
 ## Roles

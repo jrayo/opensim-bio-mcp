@@ -1,6 +1,9 @@
 # Decision log
 
 Format: ID · date · decision · why · alternatives · revisit when.
+Rules for this log (numbering, evidence) are in `CONTRIBUTING.md`. Decisions that quote numbers cite
+`docs/evidence/<id>/`. Entries before D-024 predate that rule; the run quoted in D-016 is
+included in `docs/evidence/d-024/release-4.6/`.
 
 **D-001 · 2026-11-26 · OpenSim 4.6 from the official `opensim-org` conda channel.**
 Latest release, with native `osx-arm64` builds for py311–313. Alternatives:
@@ -139,6 +142,22 @@ F-001) that is kept outside this repository until it has been reviewed.*
   * the check still fails on the single-wrap rows, unchanged: bfsh_r 96–110° (max 0.303 mm) and
     grac_r at 0° (max 0.119 mm); 1990/2016 samples within 0.1 mm;
   * gasmed_r musculotendon length changes by 6.24 mm at full extension.
-  Run artifacts and the comparison are kept in the development repository.
+  Evidence: `docs/evidence/d-024/` (both runs' results and checks with their recorded hashes, the
+  standalone reproduction and its output on each build, and a script that recomputes these numbers).
 * **Consequences:** this package stays on the 4.6 release until a release contains the fix. The
   strict F-001 xfails stay; they will then need re-scoping to the single-wrap cases.
+
+**D-025 · 2026-11-30 · Muscle-path audit design approved (`docs/design/model-audit.md`).**
+* A new allowlisted job and MCP tool `audit_model_paths` with its own spec format
+  (`opensim-mcp/audit/v1`): an inventory plus four checks (moment arm vs −dL/dq, moment arms about
+  uncrossed coordinates, wrap arc vs chord, path continuity), findings matched against a cited
+  known-pattern table, and run directories with the usual provenance.
+* Findings never fail the run; only the audit's own checks (model integrity, posture held, FD
+  convergence) decide run status.
+* Defaults: model default plus one flexed reference posture; all muscles; moment-arm tolerance
+  1e-4 m; no 2-D biarticular grids in v1; known-pattern entries need a reproduction and a decision
+  record.
+* Gates: phase 1 library and CLI with golden cases against existing runs (OpenSim 4.6 and `main`);
+  phase 2 review of tolerances and thresholds; phase 3 MCP exposure. Not exposed before phase 2.
+* Alternatives: a new kind inside the experiment spec (rejected: different inputs and outputs, and
+  existing specs are frozen); audit only as a CLI script (rejected: agents are a main user).

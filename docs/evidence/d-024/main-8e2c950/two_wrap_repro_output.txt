@@ -1,0 +1,92 @@
+[info] Updating Model file from 40000 to latest format...
+[info] Loaded model Rajagopal2016 from file workspace/models/rajagopal2016/Rajagopal2016.osim
+[warn] Couldn't find file 'r_pelvis.vtp'.
+[warn] Couldn't find file 'l_pelvis.vtp'.
+[warn] Couldn't find file 'sacrum.vtp'.
+[warn] Couldn't find file 'r_femur.vtp'.
+[warn] Couldn't find file 'r_tibia.vtp'.
+[warn] Couldn't find file 'r_fibula.vtp'.
+[warn] Couldn't find file 'r_patella.vtp'.
+[warn] Couldn't find file 'r_talus.vtp'.
+[warn] Couldn't find file 'r_foot.vtp'.
+[warn] Couldn't find file 'r_bofoot.vtp'.
+[warn] Couldn't find file 'l_femur.vtp'.
+[warn] Couldn't find file 'l_tibia.vtp'.
+[warn] Couldn't find file 'l_fibula.vtp'.
+[warn] Couldn't find file 'l_patella.vtp'.
+[warn] Couldn't find file 'l_talus.vtp'.
+[warn] Couldn't find file 'l_foot.vtp'.
+[warn] Couldn't find file 'l_bofoot.vtp'.
+[warn] Couldn't find file 'hat_spine.vtp'.
+[warn] Couldn't find file 'hat_jaw.vtp'.
+[warn] Couldn't find file 'hat_skull.vtp'.
+[warn] Couldn't find file 'hat_ribs_scap.vtp'.
+[warn] Couldn't find file 'humerus_rv.vtp'.
+[warn] Couldn't find file 'ulna_rv.vtp'.
+[warn] Couldn't find file 'radius_rv.vtp'.
+[warn] Couldn't find file 'pisiform_rvs.vtp'.
+[warn] Couldn't find file 'lunate_rvs.vtp'.
+[warn] Couldn't find file 'scaphoid_rvs.vtp'.
+[warn] Couldn't find file 'triquetrum_rvs.vtp'.
+[warn] Couldn't find file 'hamate_rvs.vtp'.
+[warn] Couldn't find file 'capitate_rvs.vtp'.
+[warn] Couldn't find file 'trapezoid_rvs.vtp'.
+[warn] Couldn't find file 'trapezium_rvs.vtp'.
+[warn] Couldn't find file 'metacarpal2_rvs.vtp'.
+[warn] Couldn't find file 'index_proximal_rvs.vtp'.
+[warn] Couldn't find file 'index_medial_rvs.vtp'.
+[warn] Couldn't find file 'index_distal_rvs.vtp'.
+[warn] Couldn't find file 'metacarpal3_rvs.vtp'.
+[warn] Couldn't find file 'middle_proximal_rvs.vtp'.
+[warn] Couldn't find file 'middle_medial_rvs.vtp'.
+[warn] Couldn't find file 'middle_distal_rvs.vtp'.
+[warn] Couldn't find file 'metacarpal4_rvs.vtp'.
+[warn] Couldn't find file 'ring_proximal_rvs.vtp'.
+[warn] Couldn't find file 'ring_medial_rvs.vtp'.
+[warn] Couldn't find file 'ring_distal_rvs.vtp'.
+[warn] Couldn't find file 'metacarpal5_rvs.vtp'.
+[warn] Couldn't find file 'little_proximal_rvs.vtp'.
+[warn] Couldn't find file 'little_medial_rvs.vtp'.
+[warn] Couldn't find file 'little_distal_rvs.vtp'.
+[warn] Couldn't find file 'metacarpal1_rvs.vtp'.
+[warn] Couldn't find file 'thumb_proximal_rvs.vtp'.
+[warn] Couldn't find file 'thumb_distal_rvs.vtp'.
+[warn] Couldn't find file 'humerus_lv.vtp'.
+[warn] Couldn't find file 'ulna_lv.vtp'.
+[warn] Couldn't find file 'radius_lv.vtp'.
+[warn] Couldn't find file 'pisiform_lvs.vtp'.
+[warn] Couldn't find file 'lunate_lvs.vtp'.
+[warn] Couldn't find file 'scaphoid_lvs.vtp'.
+[warn] Couldn't find file 'triquetrum_lvs.vtp'.
+[warn] Couldn't find file 'hamate_lvs.vtp'.
+[warn] Couldn't find file 'capitate_lvs.vtp'.
+[warn] Couldn't find file 'trapezoid_lvs.vtp'.
+[warn] Couldn't find file 'trapezium_lvs.vtp'.
+[warn] Couldn't find file 'metacarpal2_lvs.vtp'.
+[warn] Couldn't find file 'index_proximal_lvs.vtp'.
+[warn] Couldn't find file 'index_medial_lvs.vtp'.
+[warn] Couldn't find file 'index_distal_lvs.vtp'.
+[warn] Couldn't find file 'metacarpal3_lvs.vtp'.
+[warn] Couldn't find file 'middle_proximal_lvs.vtp'.
+[warn] Couldn't find file 'middle_medial_lvs.vtp'.
+[warn] Couldn't find file 'middle_distal_lvs.vtp'.
+[warn] Couldn't find file 'metacarpal4_lvs.vtp'.
+[warn] Couldn't find file 'ring_proximal_lvs.vtp'.
+[warn] Couldn't find file 'ring_medial_lvs.vtp'.
+[warn] Couldn't find file 'ring_distal_lvs.vtp'.
+[warn] Couldn't find file 'metacarpal5_lvs.vtp'.
+[warn] Couldn't find file 'little_proximal_lvs.vtp'.
+[warn] Couldn't find file 'little_medial_lvs.vtp'.
+[warn] Couldn't find file 'little_distal_lvs.vtp'.
+[warn] Couldn't find file 'metacarpal1_lvs.vtp'.
+[warn] Couldn't find file 'thumb_proximal_lvs.vtp'.
+[warn] Couldn't find file 'thumb_distal_lvs.vtp'.
+version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026
+knee  2.0 deg: computeMomentArm +0.01730 m, -dL/dq +0.01732 m
+    Gastroc_at_condyles_r  stored arc   9.590 mm  chord   9.531 mm
+    GasMed_at_shank_r      stored arc  34.813 mm  chord  34.250 mm
+knee 10.0 deg: computeMomentArm +0.01843 m, -dL/dq +0.01844 m
+    Gastroc_at_condyles_r  stored arc   6.258 mm  chord   6.242 mm
+    GasMed_at_shank_r      stored arc  34.370 mm  chord  33.829 mm
+knee 40.0 deg: computeMomentArm +0.02470 m, -dL/dq +0.02470 m
+    GasMed_at_shank_r      stored arc  29.634 mm  chord  29.286 mm

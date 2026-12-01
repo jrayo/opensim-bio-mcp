@@ -25,7 +25,19 @@ These come from [AGENTS.md](AGENTS.md) and apply to everyone:
   `server/app.py`. No generic exec or shell tools.
 * Every new path argument goes through `Workspace.resolve`.
 * SI units internally (rad, m, N). Degrees only with an explicit unit field.
-* Record design decisions in `docs/DECISIONS.md`.
+* Record design decisions in `docs/DECISIONS.md` (see below).
+
+## Decision records and design documents
+
+* `docs/DECISIONS.md` is the authoritative log for decisions about this package. Numbers are never
+  reused. Some numbers are missing from this log because they record research decisions kept
+  elsewhere.
+* A decision that quotes numbers must cite evidence a reader can check in this repository: put the
+  run files (with the hashes their manifests record) and a script that recomputes the numbers in
+  `docs/evidence/<decision id>/`. Never quote a number whose source is not public.
+* Larger features start as a design document in `docs/design/`, marked as a proposal, and are
+  approved with a decision record before implementation.
+* Keep local paths, personal data and unreviewed research results out of all of these.
 
 ## Development
 

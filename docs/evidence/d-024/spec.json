@@ -1,0 +1,126 @@
+{
+  "schema_version": "opensim-mcp/experiment/v1",
+  "id": "knee-flexion-muscle-geometry",
+  "kind": "coordinate_sweep_muscle_geometry",
+  "title": "Knee flexion vs. musculotendon length and knee moment arm (Rajagopal 2016)",
+  "research_question": "How does knee flexion angle influence the musculotendon lengths and knee moment arms of selected lower-limb muscles in the Rajagopal et al. (2016) model, and how do hip and ankle posture modify these relationships for biarticular muscles?",
+  "hypothesis": "(H1) Hamstrings and gastrocnemii have positive-flexion-producing moment arms and quadriceps have extension-producing moment arms throughout 0-110 deg. (H2) Monoarticular knee muscles (vasti, biceps femoris short head) are invariant to hip and ankle posture; biarticular muscles (rectus femoris, hamstrings except bfsh, gastrocnemii, sartorius, gracilis) are not. H2's monoarticular part is a model-consistency check, not a scientific finding.",
+  "hypothesis_status": "exploratory",
+  "model": { "ref": "rajagopal2016" },
+  "dependent_variables": [
+    "musculotendon length L (m) of each selected muscle",
+    "moment arm r about knee_angle_r (m) of each selected muscle"
+  ],
+  "controlled_variables": [
+    "right hip flexion, adduction and rotation (per condition)",
+    "right ankle angle (per condition)",
+    "all other coordinates held at model default values",
+    "dependent coordinates (e.g. patellar coordinate) determined by the model's constraints and recorded per sample"
+  ],
+  "unspecified_coordinates": "model_default",
+  "sweep": { "coordinate": "knee_angle_r", "unit": "deg", "start": 0, "stop": 110, "step": 2 },
+  "conditions": [
+    {
+      "id": "neutral",
+      "description": "Hip 0/0/0 deg, ankle 0 deg (reference posture)",
+      "fixed_posture": [
+        { "coordinate": "hip_flexion_r", "value": 0, "unit": "deg" },
+        { "coordinate": "hip_adduction_r", "value": 0, "unit": "deg" },
+        { "coordinate": "hip_rotation_r", "value": 0, "unit": "deg" },
+        { "coordinate": "ankle_angle_r", "value": 0, "unit": "deg" }
+      ]
+    },
+    {
+      "id": "hip-flexed-45",
+      "description": "Hip flexion 45 deg, ankle 0 deg",
+      "fixed_posture": [
+        { "coordinate": "hip_flexion_r", "value": 45, "unit": "deg" },
+        { "coordinate": "hip_adduction_r", "value": 0, "unit": "deg" },
+        { "coordinate": "hip_rotation_r", "value": 0, "unit": "deg" },
+        { "coordinate": "ankle_angle_r", "value": 0, "unit": "deg" }
+      ]
+    },
+    {
+      "id": "ankle-plus-15",
+      "description": "Hip 0 deg, ankle_angle_r +15 deg (dorsiflexion under the usual OpenSim gait-model convention; confirm in model_snapshot.json)",
+      "fixed_posture": [
+        { "coordinate": "hip_flexion_r", "value": 0, "unit": "deg" },
+        { "coordinate": "hip_adduction_r", "value": 0, "unit": "deg" },
+        { "coordinate": "hip_rotation_r", "value": 0, "unit": "deg" },
+        { "coordinate": "ankle_angle_r", "value": 15, "unit": "deg" }
+      ]
+    }
+  ],
+  "outputs": {
+    "muscles": [
+      "recfem_r", "vasint_r", "vaslat_r", "vasmed_r",
+      "bflh_r", "bfsh_r", "semimem_r", "semiten_r",
+      "gaslat_r", "gasmed_r", "sart_r", "grac_r"
+    ],
+    "moment_arm_coordinates": ["knee_angle_r"],
+    "musculotendon_length": true,
+    "muscle_groups": {
+      "quadriceps": ["recfem_r", "vasint_r", "vaslat_r", "vasmed_r"],
+      "hamstrings": ["bflh_r", "bfsh_r", "semimem_r", "semiten_r"],
+      "other knee crossers": ["gaslat_r", "gasmed_r", "sart_r", "grac_r"]
+    }
+  },
+  "verification": {
+    "finite_difference": true,
+    "fd_step": 0.001,
+    "fd_step_unit": "rad",
+    "moment_arm_abs_tol_m": 0.0001,
+    "posture_abs_tol": 1e-6,
+    "tolerance_rationale": "Central difference truncation error ~ h^2/6 |d3L/dq3|; with h = 1e-3 rad and |d3L/dq3| of order 0.1 m this is ~2e-8 m. Round-off/assembly noise ~ eps_L / h; with an effective length noise of 1e-9..1e-8 m (patellar coordinate assembled to solver tolerance) this is <= 1e-5 m. The 1e-4 m (0.1 mm, ~1% of a 1 cm moment arm) tolerance is >= 10x both estimates. Non-smooth points (wrap-surface contact changes) can legitimately exceed it; they are listed in verification.json, not hidden.",
+    "invariance_checks": [
+      {
+        "id": "monoarticular-length-invariance",
+        "description": "Vasti and biceps femoris short head length independent of hip/ankle posture",
+        "quantity": "musculotendon_length",
+        "muscles": ["vasint_r", "vaslat_r", "vasmed_r", "bfsh_r"],
+        "across_conditions": ["neutral", "hip-flexed-45", "ankle-plus-15"],
+        "abs_tol_m": 1e-7
+      },
+      {
+        "id": "monoarticular-moment-arm-invariance",
+        "description": "Vasti and biceps femoris short head knee moment arm independent of hip/ankle posture",
+        "quantity": "moment_arm",
+        "coordinate": "knee_angle_r",
+        "muscles": ["vasint_r", "vaslat_r", "vasmed_r", "bfsh_r"],
+        "across_conditions": ["neutral", "hip-flexed-45", "ankle-plus-15"],
+        "abs_tol_m": 1e-7
+      }
+    ]
+  },
+  "conventions": [
+    "OpenSim internal units are SI: rotational coordinates in rad, lengths in m. Spec values in deg are converted with math.radians.",
+    "Moment arm sign: positive r means muscle tension produces a positive generalized force on the coordinate (r = -dL/dq, checked numerically per sample).",
+    "Upstream reports the knee coordinate range as 0-120 deg of flexion, so positive knee_angle_r is flexion; the actual range is recorded in model_snapshot.json.",
+    "Muscle names follow Rajagopal2016.osim; validation fails explicitly if any name is absent."
+  ],
+  "expected_outputs": [
+    "lengths.csv, moment_arms.csv, posture.csv",
+    "figures/musculotendon_length.png, figures/moment_arm_knee_angle_r.png, figures/moment_arm_fd_residual.png",
+    "verification.json with all automated checks"
+  ],
+  "validation_criteria": [
+    "AUTOMATED posture_held: every independent coordinate within 1e-6 of its requested value at every sample.",
+    "AUTOMATED moment_arm_fd_agreement: |r_solver - (-dL/dq)| <= 1e-4 m, failures listed individually.",
+    "AUTOMATED invariance checks above.",
+    "AUTOMATED muscle_spans_coordinate: every selected muscle has non-zero knee moment arm.",
+    "MANUAL: compare curve shapes and magnitudes with Rajagopal et al. 2016 and Arnold et al. 2010 figures, and with experimental moment-arm data cited there (e.g. Buford et al. 1997). To be done by a human or the research agent from the primary sources; no reference values are embedded in this spec."
+  ],
+  "limitations": [
+    "Generic unscaled model; results describe the model, not any individual.",
+    "Moment arms and musculotendon lengths are kinematic quantities: they say nothing about activation, force, joint loading or injury risk.",
+    "Knee is a 1-DOF mechanism without ligaments or contact; tibiofemoral and patellar kinematics are prescribed functions of knee flexion.",
+    "Sweep stops at 110 deg, inside the upstream 0-120 deg range, because Lai et al. (2017) reported knee-muscle path problems at deep flexion in this model.",
+    "Static posture: no velocity, dynamics or muscle state is involved."
+  ],
+  "references": [
+    "Rajagopal A, et al. Full-body musculoskeletal model for muscle-driven simulation of human gait. IEEE Trans Biomed Eng. 2016;63(10):2068-2079.",
+    "Arnold EM, Ward SR, Lieber RL, Delp SL. A model of the lower limb for analysis of human movement. Ann Biomed Eng. 2010;38(2):269-279.",
+    "Lai AKM, Arnold AS, Wakeling JM. Why are antagonist muscles co-activated in my simulation? A musculoskeletal model for analysing human locomotor tasks. Ann Biomed Eng. 2017;45(12):2762-2774.",
+    "Sherman MA, Seth A, Delp SL. What is a moment arm? Calculating muscle effectiveness in biomechanical models using generalized coordinates. Proc ASME IDETC 2013 (PMC4404026)."
+  ]
+}

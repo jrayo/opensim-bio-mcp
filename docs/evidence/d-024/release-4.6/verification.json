@@ -1,0 +1,299 @@
+{
+  "note": "These checks establish software and numerical consistency of the computation. They do not establish that the model represents any real person (biomechanical validity).",
+  "checks": [
+    {
+      "id": "model_integrity",
+      "type": "software",
+      "status": "pass",
+      "summary": "model bytes match upstream-pinned git blob sha1",
+      "details": {
+        "sha256": "3f5c5f23e486073f2ad2aa4a4967ffe2fcdd582b1e355512bc54f70c36376bf4",
+        "git_blob_sha1": "f0bbab84ebbd652fece7c36928e916618f0b9fff"
+      }
+    },
+    {
+      "id": "posture_held",
+      "type": "numerical",
+      "status": "pass",
+      "summary": "max |achieved - requested| = 9.05e-08 (tol 1e-06)",
+      "details": {
+        "worst": {
+          "deviation": 9.047731367894842e-08,
+          "condition": "hip-flexed-45",
+          "sample": 0,
+          "coordinate": "pro_sup_r"
+        }
+      }
+    },
+    {
+      "id": "moment_arm_fd_agreement",
+      "type": "numerical",
+      "status": "fail",
+      "summary": "1930/2016 samples within 0.0001 m; max |r_solver - (-dL/dq)| = 0.018 m",
+      "details": {
+        "definition": "r_fd = -dL/dq by central (or one-sided 3-point at range ends) difference",
+        "fd_step": 0.001,
+        "fd_step_unit": "rad",
+        "tolerance_m": 0.0001,
+        "tolerance_rationale": "Central difference truncation error ~ h^2/6 |d3L/dq3|; with h = 1e-3 rad and |d3L/dq3| of order 0.1 m this is ~2e-8 m. Round-off/assembly noise ~ eps_L / h; with an effective length noise of 1e-9..1e-8 m (patellar coordinate assembled to solver tolerance) this is <= 1e-5 m. The 1e-4 m (0.1 mm, ~1% of a 1 cm moment arm) tolerance is >= 10x both estimates. Non-smooth points (wrap-surface contact changes) can legitimately exceed it; they are listed in verification.json, not hidden.",
+        "worst_rows": [
+          {
+            "sample": 0,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.017612970013827858,
+            "moment_arm_fd_m": -0.00038745598467926357,
+            "fd_scheme": "forward",
+            "abs_diff_m": 0.01800042599850712,
+            "condition": "ankle-plus-15"
+          },
+          {
+            "sample": 0,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.017611766902476553,
+            "moment_arm_fd_m": -0.00031874791790187373,
+            "fd_scheme": "forward",
+            "abs_diff_m": 0.017930514820378426,
+            "condition": "neutral"
+          },
+          {
+            "sample": 0,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.017611767383039365,
+            "moment_arm_fd_m": -0.0003187046601738075,
+            "fd_scheme": "forward",
+            "abs_diff_m": 0.017930472043213172,
+            "condition": "hip-flexed-45"
+          },
+          {
+            "sample": 1,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01780186779118847,
+            "moment_arm_fd_m": 0.0005169560793660821,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.01728491171182239,
+            "condition": "ankle-plus-15"
+          },
+          {
+            "sample": 1,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.017801878571273716,
+            "moment_arm_fd_m": 0.0005782486346674887,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.017223629936606227,
+            "condition": "neutral"
+          },
+          {
+            "sample": 1,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01780187857127375,
+            "moment_arm_fd_m": 0.0005782486348664406,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.01722362993640731,
+            "condition": "hip-flexed-45"
+          },
+          {
+            "sample": 2,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.017997719787069395,
+            "moment_arm_fd_m": 0.0013835352859246086,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.016614184501144786,
+            "condition": "ankle-plus-15"
+          },
+          {
+            "sample": 2,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01799740240199429,
+            "moment_arm_fd_m": 0.0014391378646791964,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.016558264537315095,
+            "condition": "neutral"
+          },
+          {
+            "sample": 2,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.017997402401994298,
+            "moment_arm_fd_m": 0.0014391378652476305,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.016558264536746668,
+            "condition": "hip-flexed-45"
+          },
+          {
+            "sample": 3,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01819861018650838,
+            "moment_arm_fd_m": 0.0022169368335482886,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.01598167335296009,
+            "condition": "ankle-plus-15"
+          },
+          {
+            "sample": 3,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.018197451914423585,
+            "moment_arm_fd_m": 0.0022667241022986673,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.015930727812124918,
+            "condition": "neutral"
+          },
+          {
+            "sample": 3,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01819745191442376,
+            "moment_arm_fd_m": 0.0022667241040608133,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.015930727810362946,
+            "condition": "hip-flexed-45"
+          },
+          {
+            "sample": 4,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.018403638670415303,
+            "moment_arm_fd_m": 0.003020634496266439,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.015383004174148864,
+            "condition": "ankle-plus-15"
+          },
+          {
+            "sample": 4,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.018401826977096355,
+            "moment_arm_fd_m": 0.003065292759174554,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.015336534217921801,
+            "condition": "neutral"
+          },
+          {
+            "sample": 4,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.018401826977097066,
+            "moment_arm_fd_m": 0.0030652927593735058,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.01533653421772356,
+            "condition": "hip-flexed-45"
+          },
+          {
+            "sample": 5,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01861512986690433,
+            "moment_arm_fd_m": 0.0037989318855409238,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.014816197981363407,
+            "condition": "ankle-plus-15"
+          },
+          {
+            "sample": 5,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01861108349282116,
+            "moment_arm_fd_m": 0.00399498205541704,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.01461610143740412,
+            "condition": "hip-flexed-45"
+          },
+          {
+            "sample": 5,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.018611083492820694,
+            "moment_arm_fd_m": 0.00399498205541704,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.014616101437403654,
+            "condition": "neutral"
+          },
+          {
+            "sample": 6,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.01882934299081173,
+            "moment_arm_fd_m": 0.0045545060070253385,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.014274836983786392,
+            "condition": "ankle-plus-15"
+          },
+          {
+            "sample": 6,
+            "muscle": "gasmed_r",
+            "coordinate": "knee_angle_r",
+            "moment_arm_m": 0.018825457485987244,
+            "moment_arm_fd_m": 0.004590297954962352,
+            "fd_scheme": "central",
+            "abs_diff_m": 0.014235159531024891,
+            "condition": "hip-flexed-45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "muscle_spans_coordinate",
+      "type": "model_sanity",
+      "status": "pass",
+      "summary": "every selected muscle has a non-zero moment arm about every selected coordinate",
+      "details": {
+        "max_abs_moment_arm_m": {
+          "bflh_r / knee_angle_r": 0.03677277381431068,
+          "bfsh_r / knee_angle_r": 0.04173604853171297,
+          "gaslat_r / knee_angle_r": 0.02694171648678262,
+          "gasmed_r / knee_angle_r": 0.031049048468704668,
+          "grac_r / knee_angle_r": 0.047178511813264726,
+          "recfem_r / knee_angle_r": 0.04892119601326914,
+          "sart_r / knee_angle_r": 0.043579190147320396,
+          "semimem_r / knee_angle_r": 0.04627716543771393,
+          "semiten_r / knee_angle_r": 0.05544389373901486,
+          "vasint_r / knee_angle_r": 0.0460703556137147,
+          "vaslat_r / knee_angle_r": 0.045251934016733185,
+          "vasmed_r / knee_angle_r": 0.044844616684735925
+        },
+        "non_spanning": []
+      }
+    },
+    {
+      "id": "monoarticular-length-invariance",
+      "type": "model_sanity",
+      "status": "pass",
+      "summary": "Vasti and biceps femoris short head length independent of hip/ankle posture: max deviation across ['neutral', 'hip-flexed-45', 'ankle-plus-15'] = 4.15e-09 m (tol 1e-07)",
+      "details": {
+        "max_deviation_m_by_muscle": {
+          "vasint_r": 4.153209831603277e-09,
+          "vaslat_r": 3.646843216298379e-09,
+          "vasmed_r": 3.9929924922077475e-09,
+          "bfsh_r": 1.9304967069366796e-09
+        },
+        "quantity": "musculotendon_length",
+        "coordinate": null
+      }
+    },
+    {
+      "id": "monoarticular-moment-arm-invariance",
+      "type": "model_sanity",
+      "status": "pass",
+      "summary": "Vasti and biceps femoris short head knee moment arm independent of hip/ankle posture: max deviation across ['neutral', 'hip-flexed-45', 'ankle-plus-15'] = 4.39e-09 m (tol 1e-07)",
+      "details": {
+        "max_deviation_m_by_muscle": {
+          "vasint_r": 9.317239479944561e-10,
+          "vaslat_r": 4.385579323307187e-09,
+          "vasmed_r": 1.9804489645447454e-09,
+          "bfsh_r": 9.625931891854567e-10
+        },
+        "quantity": "moment_arm",
+        "coordinate": "knee_angle_r"
+      }
+    }
+  ]
+}

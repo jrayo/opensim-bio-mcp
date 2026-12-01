@@ -1,0 +1,36 @@
+== OpenSim 4.6 release: 86 rows above 0.1 mm
+   bfsh_r     n= 24  knee  96.0-110.0 deg  max 0.303 mm
+   gaslat_r   n= 21  knee   0.0- 12.0 deg  max 11.730 mm
+   gasmed_r   n= 39  knee   0.0- 24.0 deg  max 18.000 mm
+   grac_r     n=  2  knee   0.0-  0.0 deg  max 0.119 mm
+== OpenSim main 8e2c950: 26 rows above 0.1 mm
+   bfsh_r     n= 24  knee  96.0-110.0 deg  max 0.303 mm
+   grac_r     n=  2  knee   0.0-  0.0 deg  max 0.119 mm
+
+musculotendon length: max |main - 4.6| per muscle
+   gasmed_r      6.2437 mm  at knee 0 deg
+   gaslat_r      2.5656 mm  at knee 0 deg
+   recfem_r      0.0000 mm
+   vasint_r      0.0000 mm
+   vaslat_r      0.0000 mm
+   vasmed_r      0.0000 mm
+   bflh_r        0.0000 mm
+   bfsh_r        0.0000 mm
+   semimem_r     0.0000 mm
+   semiten_r     0.0000 mm
+   sart_r        0.0000 mm
+   grac_r        0.0000 mm
+
+solver moment arm: max |main - 4.6| per muscle
+   gasmed_r      0.6272 mm  at knee 0 deg
+   gaslat_r      0.0978 mm  at knee 0 deg
+   recfem_r      0.0000 mm
+   vasint_r      0.0000 mm
+   vaslat_r      0.0000 mm
+   vasmed_r      0.0000 mm
+   bflh_r        0.0000 mm
+   bfsh_r        0.0000 mm
+   semimem_r     0.0000 mm
+   semiten_r     0.0000 mm
+   sart_r        0.0000 mm
+   grac_r        0.0000 mm

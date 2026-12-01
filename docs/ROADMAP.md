@@ -12,7 +12,15 @@ Nothing here is promised; items move as reviews finish.
 * First reviewed regression baseline (`scripts/record_baseline.py`).
 * CI for the real-OpenSim tests (conda job).
 
-## Next: second model and model comparison
+## Next: muscle-path audit (D-025, `docs/design/model-audit.md`)
+
+1. Phase 1: library and CLI (`opensim-bio-mcp audit`), golden cases against existing OpenSim 4.6 and
+   `main` runs, arm26, RajagopalLaiUhlrich2023, a negative control, an independent cross-check, and
+   measured cost per assembly.
+2. Phase 2: review of tolerances and thresholds; add gait2392 (pinned) and audit it.
+3. Phase 3: MCP tool `audit_model_paths`, docs, reviewed baseline audits of the registry models.
+
+## Then: second model and model comparison
 
 * Experiment kind `model_comparison`: the same sweep on several models, aligned by an explicit,
   reviewed anatomical muscle mapping (never name heuristics).

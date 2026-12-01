@@ -1,0 +1,42 @@
+{
+  "manifest_version": "opensim-mcp/run-manifest/v1",
+  "experiment_id": "knee-flexion-muscle-geometry",
+  "run_id": "20261201T024642Z-cf630a6a",
+  "status": "completed_with_failed_checks",
+  "software": {
+    "opensim_bio_mcp": "0.1.0.dev0",
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "mcp": "2.3.0",
+    "opensim": "version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026"
+  },
+  "source_checkout": {
+    "commit": "78bf542fd530ab8252abc2a611a28dbc6b9b92e9",
+    "dirty": true
+  },
+  "numerics": {
+    "assembly_accuracy": 1e-13
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python_implementation": "CPython"
+  },
+  "model": {
+    "registry_id": "rajagopal2016",
+    "sha256": "3f5c5f23e486073f2ad2aa4a4967ffe2fcdd582b1e355512bc54f70c36376bf4",
+    "git_blob_sha1": "f0bbab84ebbd652fece7c36928e916618f0b9fff",
+    "pinned_to_upstream": true,
+    "upstream_url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/Rajagopal2016.osim"
+  },
+  "artifacts_sha256_from_manifest": {
+    "lengths.csv": "b20a8628fd92baaf83abb850c199df7b0e8b774be33686a59c9c7a9bdee82b0b",
+    "moment_arms.csv": "15fc3ede0659a96b1de38683971cfaf67ede64a15438d8904b52762c11f38e47",
+    "spec.json": "cf630a6a6f990783041d4c416f28445c805e16acc25915f07413a02a7ffbc76a",
+    "verification.json": "18ab8d1804a4e4ce11604777b208598c097e86b0eff141010e1d68bc5db6d672"
+  },
+  "note": "Extract of the run's manifest.json. Removed: platform.python_executable (local path) and model provenance details other than the pinned URL and hashes."
+}
