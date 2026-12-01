@@ -1,0 +1,168 @@
+== Golden cases 1-2: audit A1 rows vs the knee experiment's moment_arm_fd_agreement rows (../d-024)
+   release-4.6: rows 2016, experiment failing 86, audit flagged 86, identical sets True; max |solver diff| 4.50e-15 m, max |FD diff| 1.25e-12 m
+   main-8e2c950: rows 2016, experiment failing 26, audit flagged 26, identical sets True; max |solver diff| 4.50e-15 m, max |FD diff| 4.55e-13 m
+
+== rajagopal2016-knee-golden
+   [release-4.6] status succeeded; muscles {'consistent': 8, 'flagged': 4}; evaluations 840, 0.0289 s each
+      posture_held pass: max |achieved - requested| over 840 evaluations = 9.06e-08 (tol 1e-06)
+      fd_convergence warn: 1986/2016 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 1 inconclusive rows
+      cross-check pass: 288 rows (86 flagged); max diff length 7.8e-15, solver 5.2e-15, FD 7.6e-12 m (tol 1e-07)
+      bfsh_r        moment_arm_consistency           inconsistent               max   0.303 mm  knee_angle_r @ hip-flexed-45, 96.0..110.0 deg, wraps [1]  pattern -
+      gaslat_r      moment_arm_consistency           inconsistent               max  11.730 mm  knee_angle_r @ hip-flexed-45, 0.0..12.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gaslat_r      wrap_arc_chord                   inconsistent               max   1.967 mm  knee_angle_r @ neutral, 0.0..10.0 deg, wraps -  pattern -
+      gasmed_r      moment_arm_consistency           inconsistent               max  18.000 mm  knee_angle_r @ ankle-plus-15, 0.0..24.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gasmed_r      wrap_arc_chord                   inconsistent               max   5.141 mm  knee_angle_r @ neutral, 0.0..22.0 deg, wraps -  pattern -
+      grac_r        moment_arm_consistency           inconclusive               max   0.119 mm  knee_angle_r @ ankle-plus-15, 0.0..0.0 deg, wraps [1]  pattern -
+      grac_r        moment_arm_consistency           inconsistent               max   0.116 mm  knee_angle_r @ neutral, 0.0..0.0 deg, wraps [1]  pattern -
+   [main-8e2c950] status succeeded; muscles {'consistent': 10, 'flagged': 2}; evaluations 840, 0.0248 s each
+      posture_held pass: max |achieved - requested| over 840 evaluations = 9.06e-08 (tol 1e-06)
+      fd_convergence warn: 1990/2016 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 1 inconclusive rows
+      cross-check pass: 237 rows (26 flagged); max diff length 5.7e-15, solver 5.2e-15, FD 7.6e-12 m (tol 1e-07)
+      bfsh_r        moment_arm_consistency           inconsistent               max   0.303 mm  knee_angle_r @ hip-flexed-45, 96.0..110.0 deg, wraps [1]  pattern -
+      grac_r        moment_arm_consistency           inconclusive               max   0.119 mm  knee_angle_r @ ankle-plus-15, 0.0..0.0 deg, wraps [1]  pattern -
+      grac_r        moment_arm_consistency           inconsistent               max   0.116 mm  knee_angle_r @ neutral, 0.0..0.0 deg, wraps [1]  pattern -
+
+== rajagopal2016-lower-limb-r
+   [release-4.6] status succeeded; muscles {'flagged': 15, 'consistent': 64, 'inconclusive': 1}; evaluations 2050, 0.0248 s each
+      posture_held pass: max |achieved - requested| over 2050 evaluations = 9.06e-08 (tol 1e-06)
+      fd_convergence warn: 32500/32800 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 12 inconclusive rows
+      cross-check pass: 5026 rows (1181 flagged); max diff length 6.6e-09, solver 7.1e-11, FD 6.8e-08 m (tol 1e-07)
+      addbrev_r     moment_arm_consistency           inconclusive               max   0.144 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addbrev_r     moment_arm_consistency           inconsistent               max   0.355 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconclusive               max   0.127 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconsistent               max   0.313 mm  hip_adduction_r @ flexed, 10.0..30.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconclusive               max   0.131 mm  hip_flexion_r @ flexed, 120.0..120.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconsistent               max   0.773 mm  hip_flexion_r @ default, -30.0..15.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconclusive               max   0.104 mm  hip_adduction_r @ flexed, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconsistent               max   0.441 mm  hip_flexion_r @ flexed, -30.0..33.7 deg, wraps [1]  pattern -
+      addmagMid_r   moment_arm_consistency           inconsistent               max   0.619 mm  hip_adduction_r @ default, 2.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconclusive               max   0.141 mm  hip_adduction_r @ default, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconsistent               max   0.725 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      bfsh_r        moment_arm_consistency           inconsistent               max   0.456 mm  knee_angle_r @ default, 96.0..120.0 deg, wraps [1]  pattern -
+      gaslat_l      wrap_arc_chord                   inconsistent               max   1.967 mm  knee_angle_r @ flexed, 0.0..120.0 deg, wraps -  pattern -
+      gaslat_r      moment_arm_consistency           inconclusive               max   0.401 mm  ankle_angle_r @ default, 10.8..10.8 deg, wraps [2]  pattern -
+      gaslat_r      moment_arm_consistency           inconsistent               max  11.730 mm  knee_angle_r @ default, 0.0..12.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gaslat_r      path_continuity                  unexplained_discontinuity  max   0.025 mm  knee_angle_r @ flexed, 0.0..3.0 deg, wraps [2]  pattern -
+      gaslat_r      uncrossed_coordinate_moment_arm  inconsistent               max   0.175 mm  hip_rotation_r @ default, -40.0..40.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gaslat_r      wrap_arc_chord                   inconsistent               max   1.984 mm  ankle_angle_r @ default, -40.0..30.0 deg, wraps -  pattern -
+      gasmed_l      wrap_arc_chord                   inconsistent               max   5.141 mm  hip_rotation_r @ flexed, -40.0..40.0 deg, wraps -  pattern -
+      gasmed_r      moment_arm_consistency           inconclusive               max   0.199 mm  ankle_angle_r @ default, 28.3..28.3 deg, wraps [2]  pattern -
+      gasmed_r      moment_arm_consistency           inconsistent               max  17.980 mm  knee_angle_r @ flexed, 0.0..24.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gasmed_r      uncrossed_coordinate_moment_arm  inconsistent               max   0.468 mm  hip_flexion_r @ default, -30.0..120.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gasmed_r      wrap_arc_chord                   inconsistent               max   5.142 mm  ankle_angle_r @ default, -40.0..30.0 deg, wraps -  pattern -
+      glmax1_r      moment_arm_consistency           inconsistent               max   4.028 mm  hip_rotation_r @ flexed, -40.0..2.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconclusive               max   0.105 mm  hip_rotation_r @ flexed, 40.0..40.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconsistent               max   1.591 mm  hip_rotation_r @ default, -40.0..-34.0 deg, wraps [1]  pattern -
+      grac_r        moment_arm_consistency           inconclusive               max   0.119 mm  knee_angle_r @ default, 0.0..0.0 deg, wraps [1]  pattern -
+      iliacus_r     moment_arm_consistency           inconsistent               max   0.452 mm  hip_adduction_r @ default, -46.0..-6.0 deg, wraps [1]  pattern -
+      psoas_r       moment_arm_consistency           inconsistent               max   0.447 mm  hip_adduction_r @ default, -50.0..8.0 deg, wraps [1]  pattern -
+   [main-8e2c950] status succeeded; muscles {'flagged': 11, 'consistent': 68, 'inconclusive': 1}; evaluations 2050, 0.0254 s each
+      posture_held pass: max |achieved - requested| over 2050 evaluations = 9.06e-08 (tol 1e-06)
+      fd_convergence warn: 32506/32800 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 9 inconclusive rows
+      cross-check pass: 4819 rows (945 flagged); max diff length 6.6e-09, solver 7.1e-11, FD 6.8e-08 m (tol 1e-07)
+      addbrev_r     moment_arm_consistency           inconclusive               max   0.144 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addbrev_r     moment_arm_consistency           inconsistent               max   0.355 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconclusive               max   0.127 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconsistent               max   0.313 mm  hip_adduction_r @ flexed, 10.0..30.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconclusive               max   0.131 mm  hip_flexion_r @ flexed, 120.0..120.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconsistent               max   0.773 mm  hip_flexion_r @ default, -30.0..15.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconclusive               max   0.104 mm  hip_adduction_r @ flexed, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconsistent               max   0.441 mm  hip_flexion_r @ flexed, -30.0..33.7 deg, wraps [1]  pattern -
+      addmagMid_r   moment_arm_consistency           inconsistent               max   0.619 mm  hip_adduction_r @ default, 2.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconclusive               max   0.141 mm  hip_adduction_r @ default, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconsistent               max   0.725 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      bfsh_r        moment_arm_consistency           inconsistent               max   0.456 mm  knee_angle_r @ default, 96.0..120.0 deg, wraps [1]  pattern -
+      glmax1_r      moment_arm_consistency           inconsistent               max   4.028 mm  hip_rotation_r @ flexed, -40.0..2.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconclusive               max   0.105 mm  hip_rotation_r @ flexed, 40.0..40.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconsistent               max   1.591 mm  hip_rotation_r @ default, -40.0..-34.0 deg, wraps [1]  pattern -
+      grac_r        moment_arm_consistency           inconclusive               max   0.119 mm  knee_angle_r @ default, 0.0..0.0 deg, wraps [1]  pattern -
+      iliacus_r     moment_arm_consistency           inconsistent               max   0.452 mm  hip_adduction_r @ default, -46.0..-6.0 deg, wraps [1]  pattern -
+      psoas_r       moment_arm_consistency           inconsistent               max   0.447 mm  hip_adduction_r @ default, -50.0..8.0 deg, wraps [1]  pattern -
+
+== rajagopallaiuhlrich2023-lower-limb-r
+   [release-4.6] status succeeded; muscles {'flagged': 15, 'consistent': 64, 'inconclusive': 1}; evaluations 2050, 0.0255 s each
+      posture_held pass: max |achieved - requested| over 2050 evaluations = 9.05e-08 (tol 1e-06)
+      fd_convergence warn: 32494/32800 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 17 inconclusive rows
+      cross-check pass: 5095 rows (1260 flagged); max diff length 6.1e-09, solver 5.4e-12, FD 6.6e-08 m (tol 1e-07)
+      addbrev_r     moment_arm_consistency           inconclusive               max   0.144 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addbrev_r     moment_arm_consistency           inconsistent               max   0.355 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconclusive               max   0.127 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconsistent               max   0.313 mm  hip_adduction_r @ flexed, 10.0..30.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconclusive               max   0.131 mm  hip_flexion_r @ flexed, 120.0..120.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconsistent               max   0.773 mm  hip_flexion_r @ default, -30.0..15.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconclusive               max   0.104 mm  hip_adduction_r @ flexed, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconsistent               max   0.441 mm  hip_flexion_r @ flexed, -30.0..33.7 deg, wraps [1]  pattern -
+      addmagMid_r   moment_arm_consistency           inconsistent               max   0.619 mm  hip_adduction_r @ default, 2.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconclusive               max   0.141 mm  hip_adduction_r @ default, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconsistent               max   0.725 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      bfsh_r        moment_arm_consistency           inconsistent               max   0.338 mm  knee_angle_r @ flexed, 108.5..140.0 deg, wraps [1]  pattern -
+      gaslat_l      wrap_arc_chord                   inconsistent               max   6.416 mm  hip_rotation_r @ default, -40.0..40.0 deg, wraps -  pattern -
+      gaslat_r      moment_arm_consistency           inconclusive               max   0.309 mm  ankle_angle_r @ default, 47.5..47.5 deg, wraps [2]  pattern -
+      gaslat_r      moment_arm_consistency           inconsistent               max  14.626 mm  knee_angle_r @ flexed, 0.0..35.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gaslat_r      path_continuity                  unexplained_discontinuity  max   0.023 mm  knee_angle_r @ flexed, 17.5..24.5 deg, wraps [2]  pattern -
+      gaslat_r      uncrossed_coordinate_moment_arm  inconsistent               max   0.406 mm  hip_rotation_r @ default, -40.0..40.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gaslat_r      wrap_arc_chord                   inconsistent               max   6.434 mm  ankle_angle_r @ default, -50.0..50.0 deg, wraps -  pattern -
+      gasmed_l      wrap_arc_chord                   inconsistent               max   7.294 mm  hip_rotation_r @ default, -40.0..40.0 deg, wraps -  pattern -
+      gasmed_r      moment_arm_consistency           inconclusive               max   0.323 mm  ankle_angle_r @ default, -27.5..-27.5 deg, wraps [2]  pattern -
+      gasmed_r      moment_arm_consistency           inconsistent               max  16.819 mm  knee_angle_r @ flexed, 0.0..59.5 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gasmed_r      path_continuity                  unexplained_discontinuity  max   0.013 mm  knee_angle_r @ default, 0.0..7.0 deg, wraps [2]  pattern -
+      gasmed_r      uncrossed_coordinate_moment_arm  inconsistent               max   0.833 mm  hip_flexion_r @ default, -30.0..120.0 deg, wraps [2]  pattern two_engaged_wraps_getlength
+      gasmed_r      wrap_arc_chord                   inconsistent               max   7.296 mm  ankle_angle_r @ default, -50.0..50.0 deg, wraps -  pattern -
+      glmax1_r      moment_arm_consistency           inconsistent               max   4.028 mm  hip_rotation_r @ flexed, -40.0..2.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconclusive               max   0.105 mm  hip_rotation_r @ flexed, 40.0..40.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconsistent               max   1.591 mm  hip_rotation_r @ default, -40.0..-34.0 deg, wraps [1]  pattern -
+      grac_r        moment_arm_consistency           inconclusive               max   0.115 mm  knee_angle_r @ default, 0.0..0.0 deg, wraps [1]  pattern -
+      iliacus_r     moment_arm_consistency           inconsistent               max   0.452 mm  hip_adduction_r @ default, -46.0..-6.0 deg, wraps [1]  pattern -
+      psoas_r       moment_arm_consistency           inconsistent               max   0.447 mm  hip_adduction_r @ default, -50.0..8.0 deg, wraps [1]  pattern -
+   [main-8e2c950] status succeeded; muscles {'flagged': 11, 'consistent': 68, 'inconclusive': 1}; evaluations 2050, 0.0251 s each
+      posture_held pass: max |achieved - requested| over 2050 evaluations = 9.05e-08 (tol 1e-06)
+      fd_convergence warn: 32522/32800 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 9 inconclusive rows
+      cross-check pass: 4821 rows (947 flagged); max diff length 6.1e-09, solver 5.4e-12, FD 6.6e-08 m (tol 1e-07)
+      addbrev_r     moment_arm_consistency           inconclusive               max   0.144 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addbrev_r     moment_arm_consistency           inconsistent               max   0.355 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconclusive               max   0.127 mm  hip_adduction_r @ flexed, -50.0..-50.0 deg, wraps [1]  pattern -
+      addlong_r     moment_arm_consistency           inconsistent               max   0.313 mm  hip_adduction_r @ flexed, 10.0..30.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconclusive               max   0.131 mm  hip_flexion_r @ flexed, 120.0..120.0 deg, wraps [1]  pattern -
+      addmagDist_r  moment_arm_consistency           inconsistent               max   0.773 mm  hip_flexion_r @ default, -30.0..15.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconclusive               max   0.104 mm  hip_adduction_r @ flexed, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagIsch_r  moment_arm_consistency           inconsistent               max   0.441 mm  hip_flexion_r @ flexed, -30.0..33.7 deg, wraps [1]  pattern -
+      addmagMid_r   moment_arm_consistency           inconsistent               max   0.619 mm  hip_adduction_r @ default, 2.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconclusive               max   0.141 mm  hip_adduction_r @ default, 30.0..30.0 deg, wraps [1]  pattern -
+      addmagProx_r  moment_arm_consistency           inconsistent               max   0.725 mm  hip_adduction_r @ default, -50.0..28.0 deg, wraps [1]  pattern -
+      bfsh_r        moment_arm_consistency           inconsistent               max   0.338 mm  knee_angle_r @ flexed, 108.5..140.0 deg, wraps [1]  pattern -
+      glmax1_r      moment_arm_consistency           inconsistent               max   4.028 mm  hip_rotation_r @ flexed, -40.0..2.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconclusive               max   0.105 mm  hip_rotation_r @ flexed, 40.0..40.0 deg, wraps [1]  pattern -
+      glmax2_r      moment_arm_consistency           inconsistent               max   1.591 mm  hip_rotation_r @ default, -40.0..-34.0 deg, wraps [1]  pattern -
+      grac_r        moment_arm_consistency           inconclusive               max   0.115 mm  knee_angle_r @ default, 0.0..0.0 deg, wraps [1]  pattern -
+      iliacus_r     moment_arm_consistency           inconsistent               max   0.452 mm  hip_adduction_r @ default, -46.0..-6.0 deg, wraps [1]  pattern -
+      psoas_r       moment_arm_consistency           inconsistent               max   0.447 mm  hip_adduction_r @ default, -50.0..8.0 deg, wraps [1]  pattern -
+
+== arm26
+   [release-4.6] status succeeded; muscles {'flagged': 3, 'consistent': 3}; evaluations 820, 0.0001 s each
+      posture_held pass: max |achieved - requested| over 820 evaluations = 0 (tol 1e-06)
+      fd_convergence warn: 978/984 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 2 inconclusive rows
+      cross-check pass: 178 rows (66 flagged); max diff length 0.0e+00, solver 0.0e+00, FD 0.0e+00 m (tol 1e-07)
+      BIClong       moment_arm_consistency           inconclusive               max   0.133 mm  r_shoulder_elev @ flexed, -2.3..-2.3 deg, wraps [1]  pattern -
+      BIClong       moment_arm_consistency           inconsistent               max   0.400 mm  r_shoulder_elev @ default, 4.5..24.7 deg, wraps [1]  pattern -
+      BIClong       path_continuity                  unexplained_discontinuity  max   0.679 mm  r_shoulder_elev @ flexed, -83.3..-76.5 deg, wraps [1]  pattern -
+      BRA           moment_arm_consistency           inconsistent               max   0.154 mm  r_elbow_flex @ flexed, 0.0..6.5 deg, wraps [1]  pattern -
+      TRIlong       moment_arm_consistency           inconsistent               max  13.617 mm  r_shoulder_elev @ default, 45.0..166.5 deg, wraps [1, 2]  pattern -
+      TRIlong       moment_arm_consistency           inconsistent               max  13.617 mm  r_shoulder_elev @ flexed, 45.0..166.5 deg, wraps [2, 3]  pattern two_engaged_wraps_getlength
+      TRIlong       path_continuity                  unexplained_discontinuity  max   2.677 mm  r_shoulder_elev @ flexed, 65.2..72.0 deg, wraps [3]  pattern -
+      TRIlong       wrap_arc_chord                   inconsistent               max   0.064 mm  r_shoulder_elev @ default, 72.0..99.0 deg, wraps -  pattern -
+   [main-8e2c950] status succeeded; muscles {'flagged': 3, 'consistent': 3}; evaluations 820, 0.0001 s each
+      posture_held pass: max |achieved - requested| over 820 evaluations = 0 (tol 1e-06)
+      fd_convergence warn: 980/984 rows with |r_fd(h) - r_fd(h/10)| < 1e-05 m; 2 inconclusive rows
+      cross-check pass: 178 rows (66 flagged); max diff length 0.0e+00, solver 0.0e+00, FD 0.0e+00 m (tol 1e-07)
+      BIClong       moment_arm_consistency           inconclusive               max   0.133 mm  r_shoulder_elev @ flexed, -2.3..-2.3 deg, wraps [1]  pattern -
+      BIClong       moment_arm_consistency           inconsistent               max   0.400 mm  r_shoulder_elev @ default, 4.5..24.7 deg, wraps [1]  pattern -
+      BIClong       path_continuity                  unexplained_discontinuity  max   0.679 mm  r_shoulder_elev @ flexed, -83.3..-76.5 deg, wraps [1]  pattern -
+      BRA           moment_arm_consistency           inconsistent               max   0.154 mm  r_elbow_flex @ flexed, 0.0..6.5 deg, wraps [1]  pattern -
+      TRIlong       moment_arm_consistency           inconsistent               max   7.075 mm  r_shoulder_elev @ flexed, 45.0..166.5 deg, wraps [2, 3]  pattern -
+      TRIlong       path_continuity                  unexplained_discontinuity  max   1.396 mm  r_shoulder_elev @ flexed, 105.7..119.2 deg, wraps [3]  pattern -
+
+== Negative control: muscles without wrap objects (lower-limb audits)
+   [release-4.6] rajagopal2016-lower-limb-r: 38 muscles without wraps, with findings: none
+   [release-4.6] rajagopallaiuhlrich2023-lower-limb-r: 38 muscles without wraps, with findings: none
+   [main-8e2c950] rajagopal2016-lower-limb-r: 38 muscles without wraps, with findings: none
+   [main-8e2c950] rajagopallaiuhlrich2023-lower-limb-r: 38 muscles without wraps, with findings: none

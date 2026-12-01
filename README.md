@@ -99,6 +99,16 @@ python scripts/verify_direct_opensim.py workspace/runs/knee-flexion-muscle-geome
 
 Exit codes for `run-experiment`: 0 succeeded, 3 completed with failed checks, 1 failed.
 
+**Muscle-path audit (phase 1, CLI only; not yet an MCP tool).** Checks a model's own muscle-path
+quantities for self-consistency: solver moment arm vs −dL/dq, moment arms about coordinates a muscle
+does not cross, wrap arcs vs chords, and jumps in length. Design: `docs/design/model-audit.md`; first
+results: `docs/DECISIONS.md` D-026.
+
+```bash
+opensim-bio-mcp audit experiments/audit_rajagopal2016_lower_limb_r/spec.json -w ./workspace
+python scripts/verify_audit_direct.py workspace/runs/audit-rajagopal2016-lower-limb-r/<run_id>
+```
+
 ## Example experiment
 
 `experiments/knee_flexion_muscle_geometry/spec.json` sweeps right knee flexion from 0 to 110° in the

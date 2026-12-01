@@ -1,0 +1,63 @@
+{
+  "muscles_by_status": {
+    "flagged": 3,
+    "consistent": 3
+  },
+  "findings_by_check_and_class": {
+    "moment_arm_consistency:inconsistent": 10,
+    "moment_arm_consistency:inconclusive": 2,
+    "path_continuity:unexplained_discontinuity": 4,
+    "path_continuity:expected_event": 10
+  },
+  "n_findings": 26,
+  "muscles": {
+    "TRIlong": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 2,
+        "path_continuity:expected_event": 6,
+        "path_continuity:unexplained_discontinuity": 2
+      },
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "TRIlat": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "TRImed": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "BIClong": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 6,
+        "moment_arm_consistency:inconclusive": 2,
+        "path_continuity:unexplained_discontinuity": 2,
+        "path_continuity:expected_event": 4
+      },
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "BICshort": {
+      "status": "consistent",
+      "findings": {},
+      "flags": []
+    },
+    "BRA": {
+      "status": "flagged",
+      "findings": {
+        "moment_arm_consistency:inconsistent": 2
+      },
+      "flags": []
+    }
+  },
+  "note": "Findings are numerical self-consistency results for this model and OpenSim build. They say nothing about biomechanical validity."
+}

@@ -14,10 +14,10 @@ Nothing here is promised; items move as reviews finish.
 
 ## Next: muscle-path audit (D-025, `docs/design/model-audit.md`)
 
-1. Phase 1: library and CLI (`opensim-bio-mcp audit`), golden cases against existing OpenSim 4.6 and
-   `main` runs, arm26, RajagopalLaiUhlrich2023, a negative control, an independent cross-check, and
-   measured cost per assembly.
-2. Phase 2: review of tolerances and thresholds; add gait2392 (pinned) and audit it.
+1. ~~Phase 1: library and CLI (`opensim-bio-mcp audit`), golden cases, negative control, independent
+   cross-check, measured cost.~~ Done 2026-11-30 (D-026).
+2. **Phase 2 (researcher):** review tolerances, the A4 rule, the spanned-coordinate rule, the known-pattern
+   over-attribution case (arm26 TRIlong) and the phase-1 audits; add gait2392 (pinned) and audit it.
 3. Phase 3: MCP tool `audit_model_paths`, docs, reviewed baseline audits of the registry models.
 
 ## Then: second model and model comparison

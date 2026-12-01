@@ -161,3 +161,45 @@ F-001) that is kept outside this repository until it has been reviewed.*
   phase 2 review of tolerances and thresholds; phase 3 MCP exposure. Not exposed before phase 2.
 * Alternatives: a new kind inside the experiment spec (rejected: different inputs and outputs, and
   existing specs are frozen); audit only as a CLI script (rejected: agents are a main user).
+
+**D-026 · 2026-11-30 · Muscle-path audit, phase 1: implemented as library and CLI; golden cases pass;
+two design revisions; not exposed through MCP.**
+* **Implemented:** `src/opensim_bio_mcp/audit/` (spec `opensim-mcp/audit/v1`, inventory, sweeps,
+  checks A1–A4, known-pattern table, runner), CLI `opensim-bio-mcp audit SPEC -w W [--validate-only]`,
+  `scripts/verify_audit_direct.py` (independent recomputation with the raw OpenSim API), unit tests with
+  the test double and real-OpenSim golden tests (`tests/integration/test_audit_real.py`), and four specs
+  in `experiments/audit_*`. Flexed reference postures fixed for phase 1: Rajagopal models hip 45°,
+  knee 60°, ankle 10°; arm26 shoulder 30°, elbow 90°.
+* **Design revisions found by the golden cases** (recorded in the design document):
+  * A1/A2 `inconclusive` now means "the finite-difference uncertainty u = |r_fd(h) − r_fd(h/10)| could
+    explain the excess" (d − u ≤ tol). The first rule (u ≥ tol/10 ⇒ inconclusive) marked 1-cm
+    gastrocnemius disagreements inconclusive where u was 0.5 mm.
+  * A4 compares each step's residual with its own truncation-error estimate (from the second
+    difference of −dL/dq). A fixed threshold flagged smooth curves on coarse grids.
+  * A2 is evaluated during each coordinate's own sweep (same pair coverage, no extra assemblies).
+* **Results** (evidence: `docs/evidence/d-026/`, recomputed by its `compare.py`):
+  * Golden cases 1–2: on both OpenSim 4.6 and `main` 8e2c950, the audit flags exactly the knee
+    experiment's failing rows (86 and 26 of 2016), with solver moment arms equal to 4.5e-15 m.
+  * Golden case 3: gasmed_r has a solver moment arm about hip_flexion_r up to 0.468 mm while −dL/dq
+    is below tolerance (4.6, labelled `two_engaged_wraps_getlength`); absent on `main`.
+  * Negative control: the 38 muscles without wrap objects have no findings in either Rajagopal model,
+    on either build.
+  * Independent cross-checks pass on all eight runs (tolerance 1e-7 m).
+  * Cost: 0.025–0.029 s per posture evaluation for the Rajagopal models (12 or 80 muscles), 0.0001 s
+    for arm26; the 2,050-evaluation lower-limb audits take 51–53 s of sweep time on the reference Mac.
+* **Findings not seen before** (numerical self-consistency only; no cause established):
+  * Single-wrap disagreements about the hip, unchanged by the #4485 fix and identical in both
+    Rajagopal models: glmax1_r up to 4.028 mm (hip rotation), glmax2_r 1.591 mm, the six adductors
+    0.313–0.773 mm, iliacus_r 0.452 mm, psoas_r 0.447 mm. bfsh_r reaches 0.456 mm at 96–120° in
+    Rajagopal2016 (0.338 mm at 108.5–140° in RajagopalLaiUhlrich2023).
+  * arm26 TRIlong (three wrap objects): up to 13.617 mm about shoulder elevation on 4.6 and still
+    7.075 mm on `main`, so #4485 explains only part of it. On 4.6 the flexed-posture finding meets
+    every condition of `two_engaged_wraps_getlength` and is labelled with it, although part of the
+    disagreement persists after the fix: **a label can over-attribute when a muscle has more than one
+    problem.** This goes to the phase 2 review.
+  * RajagopalLaiUhlrich2023 on 4.6: the two-wrap gastrocnemius range is wider than in Rajagopal2016
+    (gasmed_r 0–59.5° in the flexed posture, 16.819 mm).
+* **Gate:** phase 2 (researcher review of tolerances, the A4 rule, the spanned-coordinate rule and these
+  audits; gait2392 as fourth model) before any MCP exposure. Open review items: the over-attribution
+  case above; A3 records findings for muscles that do not span the swept coordinate (e.g. left
+  gastrocnemii during right-side sweeps), which repeats the same wrap state per sweep.

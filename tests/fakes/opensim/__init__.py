@@ -110,12 +110,168 @@ class Coordinate(_Named):
         return _Joint("toy_joint")
 
 
+# --- path geometry (for audit plumbing tests) --------------------------------
+
+class _Frame(_Named):
+    def findBaseFrame(self):
+        return self
+
+
+class _Vec:
+    def __init__(self, *xyz):
+        self._v = [float(x) for x in xyz]
+
+    def get(self, i):
+        return self._v[i]
+
+
+class _Arr:
+    def __init__(self, items):
+        self._items = list(items)
+
+    def getSize(self):
+        return len(self._items)
+
+    def get(self, i):
+        return self._items[i]
+
+
+class PathPoint(_Named):
+    def __init__(self, name, body, xyz=(0.0, 0.0, 0.0)):
+        super().__init__(name)
+        self._body, self._xyz = body, xyz
+
+    def getParentFrame(self):
+        return _Frame(self._body)
+
+    def getWrapObject(self):
+        return None
+
+    def getLocationInGround(self, s):
+        return _Vec(*self._xyz)
+
+
+class WrapCylinder(_Named):
+    def __init__(self, name, body):
+        super().__init__(name)
+        self._body = body
+
+    def getFrame(self):
+        return _Frame(self._body)
+
+    def get_quadrant(self):
+        return "all"
+
+
+class _PathWrap(_Named):
+    def __init__(self, name, wrap_object):
+        super().__init__(name)
+        self._wo = wrap_object
+
+    def getWrapObject(self):
+        return self._wo
+
+    def getWrapObjectName(self):
+        return self._wo.getName()
+
+    def getMethod(self):
+        return 0
+
+    def getStartPoint(self):
+        return -1
+
+    def getEndPoint(self):
+        return -1
+
+
+class PathWrapPoint(_Named):
+    """Toy wrap point: stored arc = 1.1 x chord, so the fake's wraps are always self-consistent."""
+
+    def __init__(self, name, wrap_object, xyz, arc):
+        super().__init__(name)
+        self._wo, self._xyz, self._arc = wrap_object, xyz, arc
+
+    def getWrapObject(self):
+        return self._wo
+
+    def getLocationInGround(self, s):
+        return _Vec(*self._xyz)
+
+    def getWrapLength(self, s):
+        return self._arc
+
+    @staticmethod
+    def safeDownCast(x):
+        return x if isinstance(x, PathWrapPoint) else None
+
+
+class GeometryPath(_Named):
+    def __init__(self, points, wraps=(), engaged=None):
+        super().__init__("path")
+        self._points, self._wraps, self._engaged = list(points), list(wraps), engaged
+
+    def getPathPointSet(self):
+        return _Set(self._points)
+
+    def getWrapSet(self):
+        return _Set(self._wraps)
+
+    def getCurrentPath(self, s):
+        if not self._wraps or self._engaged is None or not self._engaged(s.q):
+            return _Arr(self._points)
+        wo = self._wraps[0].getWrapObject()
+        mid = [PathWrapPoint("pwpt1", wo, (0.0, 0.0, 0.0), 0.033), PathWrapPoint("pwpt2", wo, (0.03, 0.0, 0.0), 0.033)]
+        return _Arr([self._points[0], *mid, *self._points[1:]])
+
+    @staticmethod
+    def safeDownCast(x):
+        return x if isinstance(x, GeometryPath) else None
+
+
+class CoordinateCouplerConstraint(_Named):
+    def __init__(self, name, independent, dependent):
+        super().__init__(name)
+        self._ind, self._dep = list(independent), dependent
+
+    def getIndependentCoordinateNames(self):
+        return _Arr(self._ind)
+
+    def getDependentCoordinateName(self):
+        return self._dep
+
+    @staticmethod
+    def safeDownCast(x):
+        return x if isinstance(x, CoordinateCouplerConstraint) else None
+
+
+class _TreeJoint(_Named):
+    def __init__(self, name, parent, child, coords):
+        super().__init__(name)
+        self._parent, self._child, self._coords = parent, child, list(coords)
+
+    def getParentFrame(self):
+        return _Frame(self._parent)
+
+    def getChildFrame(self):
+        return _Frame(self._child)
+
+    def numCoordinates(self):
+        return len(self._coords)
+
+    def get_coordinates(self, i):
+        return self._coords[i]
+
+
 class Muscle(_Named):
     """L(q) closed form; r = -dL/dq_total (or +dL/dq when bad_sign)."""
 
-    def __init__(self, name, L, dL, bad_sign=False):
+    def __init__(self, name, L, dL, bad_sign=False, path=None):
         super().__init__(name)
         self._L, self._dL, self._bad = L, dL, bad_sign
+        self._path = path
+
+    def getPath(self):
+        return self._path
 
     def getLength(self, s):
         return self._L(s.q)
@@ -159,11 +315,15 @@ def _toy_muscles():
     def dL_gas(q, c):
         return {"knee": -0.02 * q["knee"], "ankle": 0.04}.get(c, 0.0)
 
+    shank = WrapCylinder("shank_cyl", "tibia")
     return [
-        Muscle("vas", L_vas, dL_vas),
-        Muscle("ham", L_ham, dL_ham),
-        Muscle("gas", L_gas, dL_gas),
-        Muscle("bad_sign", L_ham, dL_ham, bad_sign=True),
+        Muscle("vas", L_vas, dL_vas, path=GeometryPath([PathPoint("vas-P1", "femur"), PathPoint("vas-P2", "patella")])),
+        Muscle("ham", L_ham, dL_ham, path=GeometryPath([PathPoint("ham-P1", "pelvis"), PathPoint("ham-P2", "tibia")])),
+        Muscle("gas", L_gas, dL_gas, path=GeometryPath(
+            [PathPoint("gas-P1", "femur"), PathPoint("gas-P2", "foot")], [_PathWrap("shank", shank)],
+            engaged=lambda q: q["knee"] < 1.0)),
+        Muscle("bad_sign", L_ham, dL_ham, bad_sign=True,
+               path=GeometryPath([PathPoint("bad-P1", "pelvis"), PathPoint("bad-P2", "tibia")])),
     ]
 
 
@@ -211,13 +371,21 @@ class Model(_Named):
         return _Set([])
 
     def getJointSet(self):
-        return _Set([])
+        c = self._coords
+        return _Set([
+            _TreeJoint("ground_pelvis", "ground", "pelvis", []),
+            _TreeJoint("hip", "pelvis", "femur", [c.get("hip")]),
+            _TreeJoint("knee", "femur", "tibia", [c.get("knee")]),
+            _TreeJoint("patellofemoral", "femur", "patella", [c.get("knee_beta")]),
+            _TreeJoint("ankle", "tibia", "foot", [c.get("ankle")]),
+            _TreeJoint("toes", "foot", "toes", [c.get("locked_coord")]),
+        ])
 
     def getMarkerSet(self):
         return _Set([])
 
     def getConstraintSet(self):
-        return _Set([_Named("beta_coupler")])
+        return _Set([CoordinateCouplerConstraint("beta_coupler", ["knee"], "knee_beta")])
 
     def getForceSet(self):
         return _Set([])

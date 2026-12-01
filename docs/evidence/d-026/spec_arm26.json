@@ -1,0 +1,40 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-arm26",
+  "title": "arm26: both coordinates, default and flexed reference postures",
+  "model": {
+    "ref": "arm26"
+  },
+  "muscles": "all",
+  "coordinates": [
+    "r_shoulder_elev",
+    "r_elbow_flex"
+  ],
+  "reference_postures": [
+    {
+      "id": "default",
+      "description": "model default posture",
+      "values": []
+    },
+    {
+      "id": "flexed",
+      "description": "shoulder elevation 30 deg, elbow flexion 90 deg",
+      "values": [
+        {
+          "coordinate": "r_shoulder_elev",
+          "value": 30,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "r_elbow_flex",
+          "value": 90,
+          "unit": "deg"
+        }
+      ]
+    }
+  ],
+  "samples_per_coordinate": 41,
+  "notes": [
+    "Golden case 4 (design section 8): BRA (known single-wrap difference) and TRIlong (three wrap objects)."
+  ]
+}

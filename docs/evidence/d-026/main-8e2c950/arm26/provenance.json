@@ -1,0 +1,53 @@
+{
+  "manifest_version": "opensim-mcp/run-manifest/v1",
+  "kind": "audit",
+  "audit_id": "audit-arm26",
+  "run_id": "20261201T034139Z-ee057f15",
+  "status": "succeeded",
+  "software": {
+    "opensim_bio_mcp": "0.1.0.dev0",
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "mcp": "2.3.0",
+    "opensim": "version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026"
+  },
+  "source_checkout": {
+    "commit": "c56686bacd70273d588e4c960e6a160a35d34886",
+    "dirty": true
+  },
+  "numerics": {
+    "assembly_accuracy": 1e-13
+  },
+  "cost": {
+    "assemblies_budgeted": 820,
+    "posture_evaluations": 820,
+    "moment_arm_calls": 984,
+    "sweep_wall_time_s": 0.1031107080016227,
+    "wall_time_per_evaluation_s": 0.00012574476585563743,
+    "note": "wall time includes moment-arm and wrap-state calls; machine-specific"
+  },
+  "n_findings": 26,
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python_implementation": "CPython"
+  },
+  "model": {
+    "registry_id": "arm26",
+    "sha256": "e2224d0044eb393b05d64926c3fa1682c451a9adc7f510e5517ef9958d3d41b9",
+    "git_blob_sha1": "2ff458149668bb2f0de24572f80658f8dd9db1d9",
+    "pinned_to_upstream": true,
+    "upstream_url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Arm26/arm26.osim"
+  },
+  "artifacts_sha256_from_manifest": {
+    "findings.jsonl": "6ae9c9f744421accbcd3b90992698d67bfd7973473e6add68d4ca30e632f4f36",
+    "inventory.json": "0fbfc45c65ca74c95499ff643dbe3bf7a56fbf56db1f3e349d65f50f12d5c10e",
+    "spec.json": "ee057f151104b1b9cbb562b6265c853d6e88f9e0f580473f126f837ea48ba00c",
+    "summary.json": "5f0ffb16b0ca5e56f57fb43065a84dd880a2a9734501f38b4725da03c282e7d3",
+    "verification.json": "760b9529e697767bb7ce5a8a0c0502b3a68099c785ab851d207af16e943f646b"
+  },
+  "note": "Extract of the run's manifest.json. Removed: platform.python_executable (local path) and model provenance details other than the pinned URL and hashes."
+}

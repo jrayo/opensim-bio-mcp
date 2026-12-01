@@ -1,0 +1,48 @@
+{
+  "schema_version": "opensim-mcp/audit/v1",
+  "id": "audit-rajagopallaiuhlrich2023-lower-limb-r",
+  "title": "RajagopalLaiUhlrich2023 right lower limb, all muscles (golden case 5)",
+  "model": {
+    "ref": "rajagopal_lai_uhlrich2023"
+  },
+  "muscles": "all",
+  "coordinates": [
+    "hip_flexion_r",
+    "hip_adduction_r",
+    "hip_rotation_r",
+    "knee_angle_r",
+    "ankle_angle_r"
+  ],
+  "reference_postures": [
+    {
+      "id": "default",
+      "description": "model default posture",
+      "values": []
+    },
+    {
+      "id": "flexed",
+      "description": "hip flexion 45 deg, knee 60 deg, ankle 10 deg; other coordinates default",
+      "values": [
+        {
+          "coordinate": "hip_flexion_r",
+          "value": 45,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "knee_angle_r",
+          "value": 60,
+          "unit": "deg"
+        },
+        {
+          "coordinate": "ankle_angle_r",
+          "value": 10,
+          "unit": "deg"
+        }
+      ]
+    }
+  ],
+  "samples_per_coordinate": 41,
+  "notes": [
+    "Coordinate ranges are the model's limits. Muscles of the left side are included and should not span right-side coordinates."
+  ]
+}

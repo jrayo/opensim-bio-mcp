@@ -1,6 +1,6 @@
 # Design: muscle-path audit (`audit_model_paths`)
 
-Status: **approved 2026-11-30 (D-025), not implemented.** Next: phase 1 (section 8).
+Status: **approved 2026-11-30 (D-025); phase 1 done (D-026): library and CLI, golden cases pass.** Next: phase 2 review (section 8).
 The defaults chosen for the open questions are in section 11.
 
 ## 1. Purpose
@@ -85,17 +85,22 @@ with a restricted range or quadrant (frequent sources of discontinuity).
   r = −dL/dq (Sherman et al. 2013).
 * **Method:** at every sample of a sweep of coordinate c, compare `computeMomentArm(c)` with −dL/dq by
   the existing O(h²) stencil (`analysis/geometry._fd_points`: central, or one-sided at range limits).
-  Two steps, h and h/10. The FD is **converged** when the two estimates differ by less than tol/10.
-  If it is not converged, the sample is `inconclusive`, never `inconsistent`.
+  Two steps, h and h/10; their difference u is the FD uncertainty. With d = |r_solver − (−dL/dq)|:
+  d ≤ tol is `consistent`; d − u > tol is `inconsistent` (the excess cannot be an FD artefact);
+  otherwise `inconclusive`. *(Phase 1 revision, 2026-11-30: the first rule, "not converged ⇒
+  inconclusive", marked 1-cm disagreements inconclusive where the FD varied by 0.5 mm because the
+  length itself is non-smooth there.)*
 * **Finding:** contiguous runs of samples with |r_solver − (−dL/dq)| > tol, reported as
   (muscle, coordinate, start, end, max difference, number of samples).
 
 ### A2 `uncrossed_coordinate_moment_arm`
 
 * **Assumption:** a muscle has zero moment arm about a coordinate outside its spanned set (A0).
-* **Method:** at every sample of every sweep, the solver moment arm about every in-scope coordinate
-  that the muscle does not span. If |r| > tol, confirm with −dL/dq about that coordinate (targeted FD,
-  only for flagged samples).
+* **Method:** during the sweep of each coordinate c, for every muscle that does not span c, the
+  solver moment arm about c and −dL/dq about c (the same two-step FD as A1). Since every in-scope
+  coordinate is swept from every reference posture, every uncrossed pair is examined. *(Phase 1
+  revision, 2026-11-30: replaces "solver arm about every in-scope coordinate at every sample, with
+  targeted FD"; same coverage of pairs, no extra assemblies.)*
 * **Finding:** as A1, plus which of the two quantities is non-zero. Motivating case: exploratory
   work on OpenSim 4.6 saw a solver moment arm for gasmed_r about hip_flexion_r near knee extension,
   while −dL/dq was near zero. Golden case 3 (section 8) must re-establish it in a run directory.
@@ -113,9 +118,12 @@ with a restricted range or quadrant (frequent sources of discontinuity).
 
 * **Assumption:** L(q) is continuous and r(q) is continuous, except where a wrap engages or releases
   or a conditional/moving point changes state.
-* **Method:** along each sweep, compare each step's change in L with the change predicted by the
-  local slope, and flag outliers of |Δr| between adjacent samples. Each flag is labelled with any
-  change in the number of engaged wraps or point states at that step.
+* **Method:** along each sweep, compare each step's change in L with the trapezoid prediction from
+  −dL/dq at both ends. A smooth L leaves a residual equal to the trapezoid's truncation error,
+  estimated per step from the second difference of −dL/dq; a step is flagged when its residual
+  exceeds both the tolerance and twice that estimate. Each flag is labelled with any change in the
+  number of engaged wraps or point states at that step. *(Phase 1 revision, 2026-11-30: a fixed
+  absolute threshold flagged smooth curves on coarse grids.)*
 * **Finding:** `expected_event` (explained by an engagement or point-state change) or `unexplained`.
   Detection thresholds are relative and must be tuned on the validation models (section 8) before
   approval.

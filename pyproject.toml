@@ -30,7 +30,7 @@ opensim-bio-mcp = "opensim_bio_mcp.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-opensim_bio_mcp = ["models/registry.json"]
+opensim_bio_mcp = ["models/registry.json", "audit/known_patterns.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

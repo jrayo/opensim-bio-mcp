@@ -1,0 +1,20 @@
+{
+  "schema_version": "opensim-mcp/audit-known-patterns/v1",
+  "rules": "An entry is added only with a reproduction and a decision record (D-025). A label explains a finding; it never removes it.",
+  "patterns": [
+    {
+      "id": "two_engaged_wraps_getlength",
+      "applies_to_checks": ["moment_arm_consistency", "uncrossed_coordinate_moment_arm"],
+      "conditions": [
+        "the finding is classified 'inconsistent'",
+        "two or more wrap objects are engaged on the muscle's path at every sample of the finding",
+        "at least one stored wrap arc is shorter than its chord (beyond the A3 tolerance) at a sample of the finding",
+        "the OpenSim build date in the version string is earlier than the fix date"
+      ],
+      "explanation": "OpenSim 4.6 and earlier: GeometryPath::getLength is inconsistent with the wrapped path when two wrap objects are engaged, because PathWrapPoint ground locations were cached stale. The force-based (solver) moment arm is the one the dynamics uses.",
+      "fixed_upstream": "opensim-core #4485 (merged 2026-11-16)",
+      "fix_date": "2026-11-16",
+      "citations": ["docs/DECISIONS.md D-016", "docs/DECISIONS.md D-024", "docs/evidence/d-024/", "https://github.com/opensim-org/opensim-core/pull/4485"]
+    }
+  ]
+}

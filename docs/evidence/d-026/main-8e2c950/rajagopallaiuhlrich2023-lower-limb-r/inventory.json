@@ -1,0 +1,3608 @@
+{
+  "check": "inventory",
+  "check_version": 1,
+  "spanned_rule": "coordinates of the joints in the smallest subtree of the joint tree connecting the bodies of the path points and wrap objects, plus independent coordinates of coupler constraints whose dependent coordinate is in that set",
+  "joint_tree": {
+    "pelvis": {
+      "parent": "ground",
+      "joint": "ground_pelvis",
+      "coordinates": [
+        "pelvis_tilt",
+        "pelvis_list",
+        "pelvis_rotation",
+        "pelvis_tx",
+        "pelvis_ty",
+        "pelvis_tz"
+      ]
+    },
+    "femur_r": {
+      "parent": "pelvis",
+      "joint": "hip_r",
+      "coordinates": [
+        "hip_flexion_r",
+        "hip_adduction_r",
+        "hip_rotation_r"
+      ]
+    },
+    "tibia_r": {
+      "parent": "femur_r",
+      "joint": "walker_knee_r",
+      "coordinates": [
+        "knee_angle_r"
+      ]
+    },
+    "patella_r": {
+      "parent": "femur_r",
+      "joint": "patellofemoral_r",
+      "coordinates": [
+        "knee_angle_r_beta"
+      ]
+    },
+    "talus_r": {
+      "parent": "tibia_r",
+      "joint": "ankle_r",
+      "coordinates": [
+        "ankle_angle_r"
+      ]
+    },
+    "calcn_r": {
+      "parent": "talus_r",
+      "joint": "subtalar_r",
+      "coordinates": [
+        "subtalar_angle_r"
+      ]
+    },
+    "toes_r": {
+      "parent": "calcn_r",
+      "joint": "mtp_r",
+      "coordinates": [
+        "mtp_angle_r"
+      ]
+    },
+    "femur_l": {
+      "parent": "pelvis",
+      "joint": "hip_l",
+      "coordinates": [
+        "hip_flexion_l",
+        "hip_adduction_l",
+        "hip_rotation_l"
+      ]
+    },
+    "tibia_l": {
+      "parent": "femur_l",
+      "joint": "walker_knee_l",
+      "coordinates": [
+        "knee_angle_l"
+      ]
+    },
+    "patella_l": {
+      "parent": "femur_l",
+      "joint": "patellofemoral_l",
+      "coordinates": [
+        "knee_angle_l_beta"
+      ]
+    },
+    "talus_l": {
+      "parent": "tibia_l",
+      "joint": "ankle_l",
+      "coordinates": [
+        "ankle_angle_l"
+      ]
+    },
+    "calcn_l": {
+      "parent": "talus_l",
+      "joint": "subtalar_l",
+      "coordinates": [
+        "subtalar_angle_l"
+      ]
+    },
+    "toes_l": {
+      "parent": "calcn_l",
+      "joint": "mtp_l",
+      "coordinates": [
+        "mtp_angle_l"
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "joint": "back",
+      "coordinates": [
+        "lumbar_extension",
+        "lumbar_bending",
+        "lumbar_rotation"
+      ]
+    },
+    "humerus_r": {
+      "parent": "torso",
+      "joint": "acromial_r",
+      "coordinates": [
+        "arm_flex_r",
+        "arm_add_r",
+        "arm_rot_r"
+      ]
+    },
+    "ulna_r": {
+      "parent": "humerus_r",
+      "joint": "elbow_r",
+      "coordinates": [
+        "elbow_flex_r"
+      ]
+    },
+    "radius_r": {
+      "parent": "ulna_r",
+      "joint": "radioulnar_r",
+      "coordinates": [
+        "pro_sup_r"
+      ]
+    },
+    "hand_r": {
+      "parent": "radius_r",
+      "joint": "radius_hand_r",
+      "coordinates": [
+        "wrist_flex_r",
+        "wrist_dev_r"
+      ]
+    },
+    "humerus_l": {
+      "parent": "torso",
+      "joint": "acromial_l",
+      "coordinates": [
+        "arm_flex_l",
+        "arm_add_l",
+        "arm_rot_l"
+      ]
+    },
+    "ulna_l": {
+      "parent": "humerus_l",
+      "joint": "elbow_l",
+      "coordinates": [
+        "elbow_flex_l"
+      ]
+    },
+    "radius_l": {
+      "parent": "ulna_l",
+      "joint": "radioulnar_l",
+      "coordinates": [
+        "pro_sup_l"
+      ]
+    },
+    "hand_l": {
+      "parent": "radius_l",
+      "joint": "radius_hand_l",
+      "coordinates": [
+        "wrist_flex_l",
+        "wrist_dev_l"
+      ]
+    }
+  },
+  "couplers": {
+    "knee_angle_r_beta": [
+      "knee_angle_r"
+    ],
+    "knee_angle_l_beta": [
+      "knee_angle_l"
+    ]
+  },
+  "muscles": {
+    "addbrev_r": {
+      "muscle": "addbrev_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addbrev_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addbrev_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AB_at_femshaft_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "addlong_r": {
+      "muscle": "addlong_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addlong_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addlong_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AL_at_femshaft_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "addmagDist_r": {
+      "muscle": "addmagDist_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagDist_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagDist_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMdist_at_femshaft_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "addmagIsch_r": {
+      "muscle": "addmagIsch_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagIsch_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagIsch_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMisch_at_condyles_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "addmagMid_r": {
+      "muscle": "addmagMid_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagMid_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagMid_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMmid_at_femshaft_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "addmagProx_r": {
+      "muscle": "addmagProx_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagProx_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagProx_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMprox_at_femshaft_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "bflh_r": {
+      "muscle": "bflh_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "bflh_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "bflh_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "bflh_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r",
+        "knee_angle_r"
+      ],
+      "flags": []
+    },
+    "bfsh_r": {
+      "muscle": "bfsh_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "bfsh_r-P1",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "bfsh_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "BF_at_gastroc_r",
+          "type": "WrapCylinder",
+          "body": "tibia_r",
+          "quadrant": "y",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_r"
+      ],
+      "flags": [
+        "wrap_with_quadrant"
+      ]
+    },
+    "edl_r": {
+      "muscle": "edl_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "edl_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "edl_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "edl_r-P3",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "edl_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "edl_r-P5",
+          "class": "PathPoint",
+          "body": "toes_r"
+        },
+        {
+          "name": "edl_r-P6",
+          "class": "PathPoint",
+          "body": "toes_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 6
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "mtp_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "ehl_r": {
+      "muscle": "ehl_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "ehl_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "ehl_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "ehl_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "ehl_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "ehl_r-P5",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "ehl_r-P6",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "ehl_r-P7",
+          "class": "PathPoint",
+          "body": "toes_r"
+        },
+        {
+          "name": "ehl_r-P8",
+          "class": "PathPoint",
+          "body": "toes_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 8
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "mtp_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "fdl_r": {
+      "muscle": "fdl_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "fdl_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "fdl_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "fdl_r-P3",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "fdl_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "fdl_r-P5",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "fdl_r-P6",
+          "class": "PathPoint",
+          "body": "toes_r"
+        },
+        {
+          "name": "fdl_r-P7",
+          "class": "PathPoint",
+          "body": "toes_r"
+        },
+        {
+          "name": "fdl_r-P8",
+          "class": "PathPoint",
+          "body": "toes_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 8
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "mtp_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "fhl_r": {
+      "muscle": "fhl_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "fhl_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "fhl_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "fhl_r-P3",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "fhl_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "fhl_r-P5",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "fhl_r-P6",
+          "class": "PathPoint",
+          "body": "toes_r"
+        },
+        {
+          "name": "fhl_r-P7",
+          "class": "PathPoint",
+          "body": "toes_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 7
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "mtp_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "gaslat_r": {
+      "muscle": "gaslat_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "gaslat_r-P1",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "gaslat_r-P2",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "GasLat_at_shank_r",
+          "type": "WrapCylinder",
+          "body": "tibia_r",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "name": "pathwrap_0",
+          "wrap_object": "GasLat_at_condyles_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "knee_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "gasmed_r": {
+      "muscle": "gasmed_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "gasmed_r-P1",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "gasmed_r-P2",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "GasMed_at_shank_r",
+          "type": "WrapCylinder",
+          "body": "tibia_r",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "name": "pathwrap_0",
+          "wrap_object": "GasMed_at_condyles_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "knee_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax1_r": {
+      "muscle": "glmax1_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmax1_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax1_r-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax1_r-P3",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "glmax1_r-P4",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "Gmax1_at_pelvis_r",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "-x",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": [
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax2_r": {
+      "muscle": "glmax2_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmax2_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax2_r-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax2_r-P3",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "glmax2_r-P4",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "Gmax2_at_pelvis_r",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "glmax3_r": {
+      "muscle": "glmax3_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmax3_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax3_r-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax3_r-P3",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "glmax3_r-P4",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "Gmax3_at_pelvis_r",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "glmed1_r": {
+      "muscle": "glmed1_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmed1_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmed1_r-P2_0",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "glmed2_r": {
+      "muscle": "glmed2_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmed2_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmed2_r-P2_0",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "glmed3_r": {
+      "muscle": "glmed3_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmed3_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmed3_r-P2_0",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "glmin1_r": {
+      "muscle": "glmin1_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmin1_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmin1_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "glmin2_r": {
+      "muscle": "glmin2_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmin2_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmin2_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "glmin3_r": {
+      "muscle": "glmin3_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmin3_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmin3_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "grac_r": {
+      "muscle": "grac_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "grac_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "grac_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "grac_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "GR_at_condyles_r",
+          "type": "WrapCylinder",
+          "body": "tibia_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r",
+        "knee_angle_r"
+      ],
+      "flags": []
+    },
+    "iliacus_r": {
+      "muscle": "iliacus_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "iliacus_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "iliacus_r-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "iliacus_r-P3",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "iliacus_r-P4",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "IL_at_brim_r",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            2,
+            3
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "perbrev_r": {
+      "muscle": "perbrev_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "perbrev_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "perbrev_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "perbrev_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "perbrev_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "perbrev_r-P5",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "perlong_r": {
+      "muscle": "perlong_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "perlong_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "perlong_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "perlong_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "perlong_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "perlong_r-P5",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "perlong_r-P6",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "perlong_r-P7",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 7
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "piri_r": {
+      "muscle": "piri_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "piri_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "piri_r-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "piri_r-P3",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": []
+    },
+    "psoas_r": {
+      "muscle": "psoas_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "psoas_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "psoas_r-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "psoas_r-P3",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "psoas_r-P4",
+          "class": "PathPoint",
+          "body": "femur_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "PS_at_brim_r",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            2,
+            3
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r"
+      ],
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "recfem_r": {
+      "muscle": "recfem_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "recfem_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "recfem_r-P2",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "recfem_r-P3",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "recfem_r-P4",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "recfem_r-P5",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExt_at_fem_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r",
+        "knee_angle_r",
+        "knee_angle_r_beta"
+      ],
+      "flags": []
+    },
+    "sart_r": {
+      "muscle": "sart_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "sart_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "sart_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "sart_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "sart_r-P4",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "sart_r-P5",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r",
+        "knee_angle_r"
+      ],
+      "flags": []
+    },
+    "semimem_r": {
+      "muscle": "semimem_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "semimem_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "semimem_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "SM_at_condyles_r",
+          "type": "WrapCylinder",
+          "body": "tibia_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r",
+        "knee_angle_r"
+      ],
+      "flags": []
+    },
+    "semiten_r": {
+      "muscle": "semiten_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "semiten_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "semiten_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "semiten_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "ST_at_condyles_r",
+          "type": "WrapCylinder",
+          "body": "tibia_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r",
+        "knee_angle_r"
+      ],
+      "flags": []
+    },
+    "soleus_r": {
+      "muscle": "soleus_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "soleus_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "soleus_r-P2",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "tfl_r": {
+      "muscle": "tfl_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "tfl_r-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "tfl_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "tfl_r-P3",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "tfl_r-P4",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_r",
+        "hip_flexion_r",
+        "hip_rotation_r",
+        "knee_angle_r"
+      ],
+      "flags": []
+    },
+    "tibant_r": {
+      "muscle": "tibant_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "tibant_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "tibant_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "tibant_r-P3",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "tibant_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "tibpost_r": {
+      "muscle": "tibpost_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "tibpost_r-P1",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "tibpost_r-P2",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        },
+        {
+          "name": "tibpost_r-P3",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        },
+        {
+          "name": "tibpost_r-P4",
+          "class": "PathPoint",
+          "body": "calcn_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_r",
+        "subtalar_angle_r"
+      ],
+      "flags": []
+    },
+    "vasint_r": {
+      "muscle": "vasint_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "vasint_r-P1",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "vasint_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "vasint_r-P3",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "vasint_r-P4",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "vasint_r-P5",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExt_at_fem_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_r",
+        "knee_angle_r_beta"
+      ],
+      "flags": []
+    },
+    "vaslat_r": {
+      "muscle": "vaslat_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "vaslat_r-P1",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "vaslat_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "vaslat_r-P3",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "vaslat_r-P4",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "vaslat_r-P5",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExtVL_at_fem_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_r",
+        "knee_angle_r_beta"
+      ],
+      "flags": []
+    },
+    "vasmed_r": {
+      "muscle": "vasmed_r",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "vasmed_r-P1",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "vasmed_r-P2",
+          "class": "PathPoint",
+          "body": "femur_r"
+        },
+        {
+          "name": "vasmed_r-P3",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "vasmed_r-P4",
+          "class": "PathPoint",
+          "body": "patella_r"
+        },
+        {
+          "name": "vasmed_r-P5",
+          "class": "PathPoint",
+          "body": "tibia_r"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExt_at_fem_r",
+          "type": "WrapCylinder",
+          "body": "femur_r",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_r",
+        "knee_angle_r_beta"
+      ],
+      "flags": []
+    },
+    "addbrev_l": {
+      "muscle": "addbrev_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addbrev_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addbrev_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AB_at_femshaft_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "addlong_l": {
+      "muscle": "addlong_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addlong_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addlong_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AL_at_femshaft_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "addmagDist_l": {
+      "muscle": "addmagDist_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagDist_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagDist_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMdist_at_femshaft_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "addmagIsch_l": {
+      "muscle": "addmagIsch_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagIsch_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagIsch_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMisch_at_condyles_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "addmagMid_l": {
+      "muscle": "addmagMid_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagMid_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagMid_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMmid_at_femshaft_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "addmagProx_l": {
+      "muscle": "addmagProx_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "addmagProx_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "addmagProx_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "AMprox_at_femshaft_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "bflh_l": {
+      "muscle": "bflh_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "bflh_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "bflh_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "bflh_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l",
+        "knee_angle_l"
+      ],
+      "flags": []
+    },
+    "bfsh_l": {
+      "muscle": "bfsh_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "bfsh_l-P1",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "bfsh_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "BF_at_gastroc_l",
+          "type": "WrapCylinder",
+          "body": "tibia_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_l"
+      ],
+      "flags": []
+    },
+    "edl_l": {
+      "muscle": "edl_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "edl_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "edl_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "edl_l-P3",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "edl_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "edl_l-P5",
+          "class": "PathPoint",
+          "body": "toes_l"
+        },
+        {
+          "name": "edl_l-P6",
+          "class": "PathPoint",
+          "body": "toes_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 6
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "mtp_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "ehl_l": {
+      "muscle": "ehl_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "ehl_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "ehl_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "ehl_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "ehl_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "ehl_l-P5",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "ehl_l-P6",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "ehl_l-P7",
+          "class": "PathPoint",
+          "body": "toes_l"
+        },
+        {
+          "name": "ehl_l-P8",
+          "class": "PathPoint",
+          "body": "toes_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 8
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "mtp_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "fdl_l": {
+      "muscle": "fdl_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "fdl_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "fdl_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "fdl_l-P3",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "fdl_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "fdl_l-P5",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "fdl_l-P6",
+          "class": "PathPoint",
+          "body": "toes_l"
+        },
+        {
+          "name": "fdl_l-P7",
+          "class": "PathPoint",
+          "body": "toes_l"
+        },
+        {
+          "name": "fdl_l-P8",
+          "class": "PathPoint",
+          "body": "toes_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 8
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "mtp_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "fhl_l": {
+      "muscle": "fhl_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "fhl_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "fhl_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "fhl_l-P3",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "fhl_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "fhl_l-P5",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "fhl_l-P6",
+          "class": "PathPoint",
+          "body": "toes_l"
+        },
+        {
+          "name": "fhl_l-P7",
+          "class": "PathPoint",
+          "body": "toes_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 7
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "mtp_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "gaslat_l": {
+      "muscle": "gaslat_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "gaslat_l-P1",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "gaslat_l-P2",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "GasLat_at_shank_l",
+          "type": "WrapCylinder",
+          "body": "tibia_l",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "name": "pathwrap_0",
+          "wrap_object": "GasLat_at_condyles_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "knee_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "gasmed_l": {
+      "muscle": "gasmed_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "gasmed_l-P1",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "gasmed_l-P2",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "GasMed_at_shank_l",
+          "type": "WrapCylinder",
+          "body": "tibia_l",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "name": "pathwrap_0",
+          "wrap_object": "GasMed_at_condyles_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "knee_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": [
+        "two_or_more_wrap_objects",
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax1_l": {
+      "muscle": "glmax1_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmax1_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax1_l-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax1_l-P3",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "glmax1_l-P4",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "Gmax1_at_pelvis_l",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "-x",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": [
+        "wrap_with_quadrant"
+      ]
+    },
+    "glmax2_l": {
+      "muscle": "glmax2_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmax2_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax2_l-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax2_l-P3",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "glmax2_l-P4",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "Gmax2_at_pelvis_l",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "glmax3_l": {
+      "muscle": "glmax3_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmax3_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax3_l-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmax3_l-P3",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "glmax3_l-P4",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "Gmax3_at_pelvis_l",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "glmed1_l": {
+      "muscle": "glmed1_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmed1_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmed1_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "glmed2_l": {
+      "muscle": "glmed2_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmed2_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmed2_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "glmed3_l": {
+      "muscle": "glmed3_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmed3_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmed3_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "glmin1_l": {
+      "muscle": "glmin1_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmin1_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmin1_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "glmin2_l": {
+      "muscle": "glmin2_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmin2_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmin2_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "glmin3_l": {
+      "muscle": "glmin3_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "glmin3_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "glmin3_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "grac_l": {
+      "muscle": "grac_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "grac_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "grac_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "grac_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "GR_at_condyles_l",
+          "type": "WrapCylinder",
+          "body": "tibia_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l",
+        "knee_angle_l"
+      ],
+      "flags": []
+    },
+    "iliacus_l": {
+      "muscle": "iliacus_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "iliacus_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "iliacus_l-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "iliacus_l-P3",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "iliacus_l-P4",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "IL_at_brim_l",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            2,
+            3
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "perbrev_l": {
+      "muscle": "perbrev_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "perbrev_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "perbrev_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "perbrev_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "perbrev_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "perbrev_l-P5",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "perlong_l": {
+      "muscle": "perlong_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "perlong_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "perlong_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "perlong_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "perlong_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "perlong_l-P5",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "perlong_l-P6",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "perlong_l-P7",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 7
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "piri_l": {
+      "muscle": "piri_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "piri_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "piri_l-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "piri_l-P3",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": []
+    },
+    "psoas_l": {
+      "muscle": "psoas_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "psoas_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "psoas_l-P2",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "psoas_l-P3",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "psoas_l-P4",
+          "class": "PathPoint",
+          "body": "femur_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "PS_at_brim_l",
+          "type": "WrapCylinder",
+          "body": "pelvis",
+          "quadrant": "-y",
+          "method": 0,
+          "range": [
+            2,
+            3
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l"
+      ],
+      "flags": [
+        "wrap_with_restricted_range",
+        "wrap_with_quadrant"
+      ]
+    },
+    "recfem_l": {
+      "muscle": "recfem_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "recfem_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "recfem_l-P2",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "recfem_l-P3",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "recfem_l-P4",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "recfem_l-P5",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExt_at_fem_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l",
+        "knee_angle_l",
+        "knee_angle_l_beta"
+      ],
+      "flags": []
+    },
+    "sart_l": {
+      "muscle": "sart_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "sart_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "sart_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "sart_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "sart_l-P4",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "sart_l-P5",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l",
+        "knee_angle_l"
+      ],
+      "flags": []
+    },
+    "semimem_l": {
+      "muscle": "semimem_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "semimem_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "semimem_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "SM_at_condyles_l",
+          "type": "WrapCylinder",
+          "body": "tibia_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l",
+        "knee_angle_l"
+      ],
+      "flags": []
+    },
+    "semiten_l": {
+      "muscle": "semiten_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "semiten_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "semiten_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "semiten_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 3
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "ST_at_condyles_l",
+          "type": "WrapCylinder",
+          "body": "tibia_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l",
+        "knee_angle_l"
+      ],
+      "flags": []
+    },
+    "soleus_l": {
+      "muscle": "soleus_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "soleus_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "soleus_l-P2",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 2
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "tfl_l": {
+      "muscle": "tfl_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "tfl_l-P1",
+          "class": "PathPoint",
+          "body": "pelvis"
+        },
+        {
+          "name": "tfl_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "tfl_l-P3",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "tfl_l-P4",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "hip_adduction_l",
+        "hip_flexion_l",
+        "hip_rotation_l",
+        "knee_angle_l"
+      ],
+      "flags": []
+    },
+    "tibant_l": {
+      "muscle": "tibant_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "tibant_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "tibant_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "tibant_l-P3",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "tibant_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "tibpost_l": {
+      "muscle": "tibpost_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "tibpost_l-P1",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "tibpost_l-P2",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        },
+        {
+          "name": "tibpost_l-P3",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        },
+        {
+          "name": "tibpost_l-P4",
+          "class": "PathPoint",
+          "body": "calcn_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 4
+      },
+      "wraps": [],
+      "spanned_coordinates": [
+        "ankle_angle_l",
+        "subtalar_angle_l"
+      ],
+      "flags": []
+    },
+    "vasint_l": {
+      "muscle": "vasint_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "vasint_l-P1",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "vasint_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "vasint_l-P3",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "vasint_l-P4",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "vasint_l-P5",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExt_at_fem_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_l",
+        "knee_angle_l_beta"
+      ],
+      "flags": []
+    },
+    "vaslat_l": {
+      "muscle": "vaslat_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "vaslat_l-P1",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "vaslat_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "vaslat_l-P3",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "vaslat_l-P4",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "vaslat_l-P5",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExtVL_at_fem_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_l",
+        "knee_angle_l_beta"
+      ],
+      "flags": []
+    },
+    "vasmed_l": {
+      "muscle": "vasmed_l",
+      "path_class": "GeometryPath",
+      "audited": true,
+      "points": [
+        {
+          "name": "vasmed_l-P1",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "vasmed_l-P2",
+          "class": "PathPoint",
+          "body": "femur_l"
+        },
+        {
+          "name": "vasmed_l-P3",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "vasmed_l-P4",
+          "class": "PathPoint",
+          "body": "patella_l"
+        },
+        {
+          "name": "vasmed_l-P5",
+          "class": "PathPoint",
+          "body": "tibia_l"
+        }
+      ],
+      "point_classes": {
+        "PathPoint": 5
+      },
+      "wraps": [
+        {
+          "name": "pathwrap",
+          "wrap_object": "KnExt_at_fem_l",
+          "type": "WrapCylinder",
+          "body": "femur_l",
+          "quadrant": "all",
+          "method": 0,
+          "range": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "spanned_coordinates": [
+        "knee_angle_l",
+        "knee_angle_l_beta"
+      ],
+      "flags": []
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "manifest_version": "opensim-mcp/run-manifest/v1",
+  "kind": "audit",
+  "audit_id": "audit-rajagopallaiuhlrich2023-lower-limb-r",
+  "run_id": "20261201T033951Z-5eab829c",
+  "status": "succeeded",
+  "software": {
+    "opensim_bio_mcp": "0.1.0.dev0",
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "mcp": "2.3.0",
+    "opensim": "version 4.6-2026-11-30-8e2c950, build date 18:14:03 Nov 30 2026"
+  },
+  "source_checkout": {
+    "commit": "c56686bacd70273d588e4c960e6a160a35d34886",
+    "dirty": true
+  },
+  "numerics": {
+    "assembly_accuracy": 1e-13
+  },
+  "cost": {
+    "assemblies_budgeted": 2050,
+    "posture_evaluations": 2050,
+    "moment_arm_calls": 32800,
+    "sweep_wall_time_s": 51.382287749998795,
+    "wall_time_per_evaluation_s": 0.02506453060975551,
+    "note": "wall time includes moment-arm and wrap-state calls; machine-specific"
+  },
+  "n_findings": 74,
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "python_implementation": "CPython"
+  },
+  "model": {
+    "registry_id": "rajagopal_lai_uhlrich2023",
+    "sha256": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec",
+    "git_blob_sha1": "d296dff62a1340a895dfe3a9ae8be03895b2e9f1",
+    "pinned_to_upstream": true,
+    "upstream_url": "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/RajagopalLaiUhlrich2023.osim"
+  },
+  "artifacts_sha256_from_manifest": {
+    "findings.jsonl": "dd63cfa08210652ae6f8c161abc146142e42abc794a37b9ea6da314b91405766",
+    "inventory.json": "cfd805f387df55daa36c5e07080a3c6ef01f31234247084cc2194cf9164a5d00",
+    "spec.json": "5eab829cdd34a6446633c5a893664e572502bf2cfce374283aa31fc80950b035",
+    "summary.json": "9a11e4cfa373e8c74baf7128964c8262167ce85eeb50afa17cb5141d4ba9872d",
+    "verification.json": "e0c27dcd61ce8000622337b8ce20ebf7b2ed178bc0e4afbcb9d58bc09d9dde7d"
+  },
+  "note": "Extract of the run's manifest.json. Removed: platform.python_executable (local path) and model provenance details other than the pinned URL and hashes."
+}

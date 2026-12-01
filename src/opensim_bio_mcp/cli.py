@@ -6,6 +6,7 @@
     opensim-bio-mcp inspect MODEL  -w W [--section S]     print model inspection as JSON
     opensim-bio-mcp validate-experiment SPEC -w W         schema + model-aware validation
     opensim-bio-mcp run-experiment SPEC -w W              execute; prints run summary
+    opensim-bio-mcp audit SPEC -w W [--validate-only]     muscle-path audit (phase 1, D-025)
     opensim-bio-mcp serve -w W                            MCP server on stdio
 
 The workspace may also be given via OPENSIM_BIO_MCP_WORKSPACE.
@@ -109,6 +110,19 @@ def cmd_run(a) -> int:
     return {"succeeded": 0, "completed_with_failed_checks": 3}.get(res["status"], 1)
 
 
+def cmd_audit(a) -> int:
+    from opensim_bio_mcp.audit.runner import run_audit, validate_audit
+
+    ws = Workspace.open(a.workspace)
+    if a.validate_only:
+        res = validate_audit(ws, a.spec, with_model=not a.static_only)
+        _print(res)
+        return 0 if res.get("model_valid", True) else 2
+    res = run_audit(ws, a.spec, make_figures=not a.no_figures)
+    _print(res)
+    return {"succeeded": 0, "completed_with_failed_checks": 3}.get(res["status"], 1)
+
+
 def cmd_serve(a) -> int:
     from opensim_bio_mcp.server.app import main as serve
 
@@ -138,6 +152,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--static-only", action="store_true", help="schema checks only (no OpenSim)")
     sp = add("run-experiment", cmd_run, "run an experiment spec")
     sp.add_argument("spec")
+    sp.add_argument("--no-figures", action="store_true")
+    sp = add("audit", cmd_audit, "run a muscle-path audit spec (docs/design/model-audit.md)")
+    sp.add_argument("spec")
+    sp.add_argument("--validate-only", action="store_true", help="validate the spec without running it")
+    sp.add_argument("--static-only", action="store_true", help="with --validate-only: schema checks only (no OpenSim)")
     sp.add_argument("--no-figures", action="store_true")
     add("serve", cmd_serve, "run the MCP server on stdio")
     return p
