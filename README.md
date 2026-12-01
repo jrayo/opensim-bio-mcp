@@ -122,12 +122,15 @@ project's. Check them before publishing anything derived from a model.
 ## Known limitations
 
 * **Geometry only.** No forces, activations, inverse kinematics, inverse dynamics or Moco yet.
-* **F-001: moment arm vs −dL/dq while wrapping.** For some muscles whose paths wrap over two
-  cylinders (gastrocnemii near knee extension, among others), OpenSim's `computeMomentArm` differs
-  from the finite-difference derivative of `getLength` (up to 18 mm in the example experiment). The
-  `moment_arm_fd_agreement` check fails in those ranges, and both quantities are written to
-  `moment_arms.csv`. Which one a study should report is a scientific decision. See
-  `docs/DECISIONS.md` D-016.
+* **F-001: moment arm vs −dL/dq while wrapping** (`docs/DECISIONS.md` D-016, D-024). The
+  `moment_arm_fd_agreement` check flags rows where OpenSim's `computeMomentArm` differs from the
+  finite-difference derivative of `getLength`, and both quantities are written to `moment_arms.csv`.
+  * **Two engaged wrap objects** (gastrocnemii near knee extension; up to 18 mm in the example
+    experiment): an OpenSim 4.6 defect in `getLength`. It is **fixed upstream** in
+    [opensim-core #4485](https://github.com/opensim-org/opensim-core/pull/4485) but not yet
+    released. This package uses the 4.6 release, so its results still show it.
+  * **Single wrap objects** (bfsh_r at 96–110°, grac_r at 0°; up to 0.3 mm): unchanged by that fix,
+    cause unknown.
 * **No regression baselines yet.** They will only be recorded from reviewed real runs.
 * Tested on macOS arm64 only so far. Linux x86_64 should work but has not been tested.
 

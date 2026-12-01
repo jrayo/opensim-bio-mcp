@@ -128,3 +128,17 @@ F-001) that is kept outside this repository until it has been reviewed.*
   URLs into the user's workspace and never redistributed; their licenses are independent.
 * **History:** this repository starts from a curated first commit. The development history is kept
   privately because it mixes the package with unreviewed research material.
+
+**D-024 · 2026-11-30 · F-001, two-wrap case: an OpenSim 4.6 defect, fixed upstream.**
+* opensim-core [#4485](https://github.com/opensim-org/opensim-core/pull/4485) (merged 2026-11-16,
+  not in a release yet) fixes stale `PathWrapPoint` locations for paths with two or more wrap objects.
+* Checked with OpenSim `main` `8e2c950` (the official CI wheel, digest-verified) on the example
+  experiment, same spec and model:
+  * the gastrocnemius rows that failed `moment_arm_fd_agreement` on 4.6 (gasmed_r 0–24°, gaslat_r
+    0–12°, up to 18 mm) all pass;
+  * the check still fails on the single-wrap rows, unchanged: bfsh_r 96–110° (max 0.303 mm) and
+    grac_r at 0° (max 0.119 mm); 1990/2016 samples within 0.1 mm;
+  * gasmed_r musculotendon length changes by 6.24 mm at full extension.
+  Run artifacts and the comparison are kept in the development repository.
+* **Consequences:** this package stays on the 4.6 release until a release contains the fix. The
+  strict F-001 xfails stay; they will then need re-scoping to the single-wrap cases.

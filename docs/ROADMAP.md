@@ -4,8 +4,10 @@ Nothing here is promised; items move as reviews finish.
 
 ## Now
 
-* Review of the first real run (knee-flexion muscle geometry) and of finding F-001 (D-016): which
-  moment arm a study should report while two wrap objects are engaged.
+* Review of the first real run (knee-flexion muscle geometry).
+* When an OpenSim release includes opensim-core #4485 (D-024): move `environment.yml` to it and
+  re-scope the F-001 xfails to the single-wrap cases.
+* Single-wrap F-001 cases: find the mechanism.
 * Literature comparison of knee moment arms against the published model papers.
 * First reviewed regression baseline (`scripts/record_baseline.py`).
 * CI for the real-OpenSim tests (conda job).

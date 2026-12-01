@@ -25,6 +25,7 @@
         "Generic (unscaled) adult model; geometry averaged from cadaver and MRI data, not subject-specific.",
         "Knee is a 1-DOF mechanism: tibiofemoral translations and patellar kinematics are functions of knee flexion angle; no ligaments or contact.",
         "Upstream reports a knee flexion range of 0-120 degrees; Lai et al. (2017) note knee-muscle path issues at deep flexion (addressed in RajagopalLaiUhlrich2023).",
+        "Gastrocnemius paths use two wrap cylinders. With OpenSim 4.6 and earlier, getLength is inconsistent with the wrapped path while both are engaged (finding F-001, docs/DECISIONS.md D-016, D-024); fixed upstream in opensim-core #4485, not yet released.",
         "Mesh geometry is not fetched; it is only needed for visualization."
       ]
     },
@@ -50,7 +51,7 @@
       "known_limitations": [
         "Generic (unscaled) adult model; not subject-specific.",
         "Knee is a 1-DOF mechanism (tibiofemoral translations and patella as functions of flexion); no ligaments or contact.",
-        "Gastrocnemius paths use two wrap cylinders; see finding F-001 (docs/DECISIONS.md D-016) before using getLength-derived quantities.",
+        "Gastrocnemius paths use two wrap cylinders. The OpenSim 4.6 getLength defect for two engaged wrap objects (finding F-001, docs/DECISIONS.md D-016, D-024) applies; it is fixed upstream in opensim-core #4485, not yet released, and that fix was verified for Rajagopal2016 only.",
         "Mesh geometry is not fetched; it is only needed for visualization."
       ]
     },
